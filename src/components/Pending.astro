@@ -1,0 +1,25 @@
+---
+/**
+ * Renders a value from src/data/site.ts.
+ *
+ * Real values print normally. Values still wrapped in `pending()` print as a
+ * loud amber marker instead — no invented partita IVA, REA number or address
+ * ever ships, and it is impossible to publish the site without seeing exactly
+ * what is still missing.
+ */
+import { isPending, type Field } from '../data/site';
+
+interface Props {
+  value: Field;
+}
+
+const { value } = Astro.props;
+---
+
+{
+  isPending(value) ? (
+    <span class="pending" data-pending>{value.label}</span>
+  ) : (
+    <Fragment>{value}</Fragment>
+  )
+}

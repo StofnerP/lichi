@@ -1,0 +1,163 @@
+/*
+ * Design tokens.
+ *
+ * Two layers: a fixed palette, then semantic tokens that point at it. Only the
+ * semantic tokens are used in components, which is what lets `.on-dark` flip an
+ * entire section to the deep-green treatment by reassigning six variables.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── Palette ──────────────────────────────────────────────────────────── */
+
+  /* Paper. The site's ground colour — warm, slightly aged. */
+  --c-parchment: #f7f2e8;
+  --c-parchment-2: #f1e9da;
+  --c-parchment-3: #e5d9c4;
+
+  /* Ink. */
+  --c-ink: #191410;
+  --c-ink-2: #55473d;
+  --c-ink-3: #877868;
+
+  /* Canopy — the leaf side of the plant. Used for full-bleed dark sections. */
+  --c-canopy: #12301f;
+  --c-canopy-2: #0a1d12;
+  --c-canopy-3: #1d4630;
+  --c-leaf: #2f6242;
+  --c-leaf-2: #77a37e;
+
+  /* Lychee — the shell. The accent that carries the brand. */
+  --c-crimson: #b3384a;
+  --c-crimson-2: #8b2337;
+  --c-crimson-3: #d4687a;
+  --c-blush: #f2dcd8;
+
+  /* Flesh and seed. */
+  --c-flesh: #fdf7f3;
+  --c-gold: #d2a24c;
+  --c-gold-2: #a2752a;
+
+  /* ── Semantic ─────────────────────────────────────────────────────────── */
+
+  --bg: var(--c-parchment);
+  --bg-alt: var(--c-parchment-2);
+  --bg-raised: #fffdf8;
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-ink-2);
+  --fg-faint: var(--c-ink-3);
+  --accent: var(--c-crimson);
+  --accent-hover: var(--c-crimson-2);
+  --rule: color-mix(in oklab, var(--c-ink) 14%, transparent);
+  --rule-strong: color-mix(in oklab, var(--c-ink) 28%, transparent);
+  --shadow-color: 28 20 14;
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid scale, ~1.2 at 360px widening to ~1.33 at 1440px. */
+  --t--1: clamp(0.8rem, 0.78rem + 0.09vw, 0.875rem);
+  --t-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --t-1: clamp(1.15rem, 1.07rem + 0.36vw, 1.44rem);
+  --t-2: clamp(1.32rem, 1.18rem + 0.63vw, 1.85rem);
+  --t-3: clamp(1.52rem, 1.29rem + 1.03vw, 2.37rem);
+  --t-4: clamp(1.75rem, 1.38rem + 1.63vw, 3.04rem);
+  --t-5: clamp(2.01rem, 1.44rem + 2.53vw, 3.9rem);
+  --t-6: clamp(2.31rem, 1.42rem + 3.94vw, 5rem);
+  --t-7: clamp(2.66rem, 1.26rem + 6.2vw, 6.4rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.18;
+  --leading-body: 1.65;
+  --tracking-tight: -0.022em;
+  --tracking-wide: 0.14em;
+
+  /* ── Space ────────────────────────────────────────────────────────────── */
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+  /* Vertical rhythm between major sections. */
+  --sp-section: clamp(4rem, 2.5rem + 6.5vw, 9rem);
+
+  /* ── Layout ───────────────────────────────────────────────────────────── */
+
+  --wrap: 74rem;
+  --wrap-wide: 88rem;
+  --wrap-narrow: 42rem;
+  --gutter: clamp(1.25rem, 0.7rem + 2.4vw, 3rem);
+
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 14px;
+
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 3px 8px rgb(var(--shadow-color) / 0.05);
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.07), 0 12px 28px rgb(var(--shadow-color) / 0.09);
+  --shadow-3: 0 4px 12px rgb(var(--shadow-color) / 0.09), 0 28px 64px rgb(var(--shadow-color) / 0.14);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * Dark treatment. Applied two ways:
+ *   .on-dark          — an opted-in section (the deep-green bands)
+ *   @media dark       — the whole page, for visitors who prefer it
+ * Both reassign the same semantic tokens, so components need no dark-specific CSS.
+ */
+.on-dark {
+  color-scheme: dark;
+  /*
+   * Applies the tokens as well as declaring them. Without this a section marked
+   * `.on-dark` keeps the page's light background while its text switches to the
+   * light-on-dark colours — pale text on parchment, effectively invisible.
+   * Contexts that supply their own backdrop (a caption over a photograph) opt
+   * out by setting `background: transparent` in their own scoped styles.
+   */
+  background: var(--bg);
+  color: var(--fg);
+  --bg: var(--c-canopy);
+  --bg-alt: var(--c-canopy-2);
+  --bg-raised: var(--c-canopy-3);
+  --fg: #f4efe4;
+  --fg-muted: #c3cfc2;
+  --fg-faint: #8fa392;
+  --accent: var(--c-crimson-3);
+  --accent-hover: #e8899a;
+  --rule: color-mix(in oklab, #f4efe4 18%, transparent);
+  --rule-strong: color-mix(in oklab, #f4efe4 34%, transparent);
+  --shadow-color: 0 0 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #14100c;
+    --bg-alt: #0d0a07;
+    --bg-raised: #1e1913;
+    --fg: #f2ece0;
+    --fg-muted: #bcb1a1;
+    --fg-faint: #8b8073;
+    --accent: var(--c-crimson-3);
+    --accent-hover: #e8899a;
+    --rule: color-mix(in oklab, #f2ece0 15%, transparent);
+    --rule-strong: color-mix(in oklab, #f2ece0 30%, transparent);
+    --shadow-color: 0 0 0;
+  }
+
+  /* The green bands stay green in dark mode — they are the brand, not a theme. */
+  .on-dark {
+    --bg: var(--c-canopy);
+    --bg-alt: var(--c-canopy-2);
+  }
+}

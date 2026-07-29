@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import Stats from '../components/Stats.astro';
+import { SITE } from '../data/site';
+
+import greenhouseExterior from '../assets/photos/greenhouse-exterior.jpg';
+import blossom from '../assets/photos/blossom.jpg';
+import packing from '../assets/photos/packing.jpg';
+
+const steps = [
+  {
+    n: '01',
+    title: 'The cool rest',
+    body:
+      'From the first week of November the houses are opened up at night and the trees are held between 8 and 12 °C, dry, for about ten weeks. This is counter-intuitive — the glass is working to lose heat, not keep it — but lychee will not initiate flower buds without it. Too warm and the tree simply pushes another flush of leaves; too cold and the wood is damaged. The whole crop is decided here, in the part of the year when nothing appears to be happening.',
+  },
+  {
+    n: '02',
+    title: 'Frost protection, not forcing',
+    body:
+      'Heat comes from a biomass boiler running on prunings and local woodchip, backed by the thermal mass of the concrete floor. We are not trying to bring the season forward — an early crop would ripen into the worst of the Lombard summer heat. The heating exists to hold the line at about 4 °C on the handful of nights each winter that would otherwise kill the trees.',
+  },
+  {
+    n: '03',
+    title: 'Bees, indoors',
+    body:
+      'Lychee flowers are tiny, greenish and self-sterile in practice — without insects, a tree in full bloom sets almost nothing. Two hives go into each house as the first panicles open and come out once flowering finishes. The houses stay shut through those weeks, so the bees have nowhere else to work.',
+  },
+  {
+    n: '04',
+    title: 'Thinning by hand',
+    body:
+      'A panicle can open two hundred flowers and finish with a dozen fruit. That natural drop is normal, but what is left still has to be reduced by hand, or the tree carries too much and every lychee on it comes in small. Two passes, three weeks apart, in May.',
+  },
+  {
+    n: '05',
+    title: 'Water on demand',
+    body:
+      'Drip lines on soil-moisture sensors, fed from tanks that collect runoff from the roofs. Two and a half hectares of glass turns out to be a very effective rainwater catchment, which matters in a region where summer irrigation is under real pressure.',
+  },
+  {
+    n: '06',
+    title: 'Cut back straight after picking',
+    body:
+      'Pruning happens within days of the last fruit coming off. The flush of growth that follows has to harden off before autumn, because that mature wood is what carries next year’s flowers. Prune late and you lose a season.',
+  },
+];
+---
+
+<Base
+  title="The Orchard"
+  description="How lychee is grown under glass in Lombardy: the cool rest that sets the flower buds, frost protection, bees indoors, and hand thinning."
+>
+  <PageHeader
+    eyebrow="The orchard"
+    title="A winter we control to the degree"
+    lead="The hard part is not keeping a lychee warm. It is making it cold enough, at the right time, for exactly long enough — and then getting out of the way."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose" data-reveal>
+        <p>
+          Litchi chinensis is a subtropical evergreen from southern China. It wants a distinct cool,
+          dry season to set flower buds, and it wants never to freeze. Those two requirements sit
+          close together, and the band of climate that satisfies both is narrow — which is why the
+          fruit is grown commercially in Guangdong, northern Vietnam, Bihar, Queensland and
+          Madagascar, and almost nowhere in Europe.
+        </p>
+        <p>
+          In Italy the outdoor limit is Sicily and parts of Calabria, and even there fruiting is
+          unreliable. {SITE.address.locality} sits at {SITE.facts.altitude} m in the Po valley,
+          roughly a thousand kilometres north of that line. Outdoors the answer here is simply no.
+        </p>
+        <p>
+          Under glass the answer becomes yes, but only if the glass is used to manufacture a
+          subtropical winter rather than a tropical one. That distinction is the whole farm.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={greenhouseExterior}
+    alt="The three glasshouses seen from across the field, with the Lombardy plain behind"
+    px={9}
+  />
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">The year, step by step</p>
+        <h2>Six things that have to go right</h2>
+      </header>
+
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--i: ${Math.min(i, 3)}`}>
+              <span class="steps__n">{s.n}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={blossom}
+    alt="Lychee panicles in flower in late winter, with bees working the blossom"
+    px={8}
+    height="clamp(18rem, 40vh, 28rem)"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">What it costs</p>
+        <h2>Honest about the trade-off</h2>
+        <p class="lead">
+          Growing fruit under glass at this latitude uses energy that growing it in Guangdong does
+          not. It is worth being straight about that.
+        </p>
+      </header>
+
+      <div class="prose" data-reveal style="--i: 1">
+        <p>
+          The counter-argument is the one that applies to most protected cropping in Europe: the
+          alternative is not local lychee grown outdoors, it is lychee flown in. Air-freighted fruit
+          from Asia or southern Africa carries a far larger footprint per kilo than our winter
+          heating does, and it arrives picked under-ripe because it has to survive the journey.
+        </p>
+        <p>
+          We are not claiming the crop is carbon-neutral, and we would rather not pretend the sums
+          are simpler than they are. What we can say is specific: the boiler burns our own prunings
+          and woodchip sourced within the province, the roofs supply most of the irrigation water,
+          and nothing leaves the farm by air.
+        </p>
+      </div>
+
+      <div class="facts" data-reveal style="--i: 2">
+        <Stats
+          items={[
+            { value: `${SITE.facts.hectares} ha`, label: 'Under glass', note: 'Three spans, built in stages from 2016' },
+            { value: '8–12 °C', label: 'Winter nights', note: 'Held for roughly ten weeks to set bud' },
+            { value: '2 hives', label: 'Per house', note: 'In as the first panicles open' },
+            { value: `${SITE.facts.altitude} m`, label: 'Altitude', note: 'Po valley, north of the outdoor limit' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={packing}
+    alt="Grading and packing lychees into crates in the cold room"
+    px={8}
+    height="clamp(16rem, 34vh, 24rem)"
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <h2>See what comes off the trees</h2>
+        <p>Four cultivars, picked in sequence across six weeks.</p>
+        <div class="actions">
+          <a class="btn" href="/lychees">
+            Our lychees
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="/visit">Visit during harvest</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section-head {
+    max-width: 46rem;
+    margin-block-end: var(--sp-7);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-7) var(--sp-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--sp-5);
+    align-items: start;
+  }
+
+  .steps__n {
+    font-family: var(--font-display);
+    font-size: var(--t-2);
+    color: var(--accent);
+    line-height: 1;
+    padding-block-start: 0.1em;
+  }
+
+  .steps h3 {
+    font-size: var(--t-1);
+    margin-block-end: var(--sp-3);
+  }
+
+  .steps p {
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.75;
+  }
+
+  .facts {
+    margin-block-start: var(--sp-8);
+    padding-block-start: var(--sp-7);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .cta {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-4);
+    padding-block: var(--sp-6);
+  }
+
+  .cta p {
+    color: var(--fg-muted);
+  }
+
+  .cta .actions {
+    margin-block-start: var(--sp-3);
+    justify-content: center;
+  }
+
+  @media (max-width: 60rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

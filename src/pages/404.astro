@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { NAV } from '../data/site';
+import botanical from '../assets/art/lychee-botanical.svg?url';
+---
+
+<Base
+  title="Page not found"
+  description="That page does not exist. Find your way back to the orchard, the cultivars we grow, or how to visit the farm during harvest."
+  noindex
+>
+  <section class="nf">
+    <div class="wrap">
+      <div class="nf__grid">
+        <div>
+          <p class="eyebrow">404</p>
+          <h1>This one dropped early</h1>
+          <p class="lead">
+            A lychee panicle sets two hundred flowers and keeps a dozen. Pages are similar. Whatever
+            was here is not here now.
+          </p>
+
+          <nav aria-label="Suggested pages">
+            <ul class="nf__links">
+              <li><a href="/">Home</a></li>
+              {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+
+        <figure class="nf__plate">
+          <img
+            src={botanical}
+            alt=""
+            role="presentation"
+            width="720"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: var(--sp-9) var(--sp-section);
+  }
+
+  .nf__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--sp-8);
+    align-items: center;
+  }
+
+  .nf h1 {
+    font-size: var(--t-5);
+    max-width: 14ch;
+  }
+
+  .nf .lead {
+    margin-block-start: var(--sp-5);
+  }
+
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-5);
+    list-style: none;
+    margin: var(--sp-7) 0 0;
+    padding: 0;
+    font-size: var(--t--1);
+    font-weight: 500;
+  }
+
+  .nf__links a {
+    display: inline-block;
+    padding-block-end: 2px;
+    border-block-end: 1.5px solid var(--rule-strong);
+    text-decoration: none;
+  }
+
+  .nf__links a:hover {
+    border-color: var(--accent);
+  }
+
+  .nf__plate {
+    margin: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .nf__plate img {
+    inline-size: min(100%, 18rem);
+    block-size: auto;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 56rem) {
+    .nf__grid {
+      grid-template-columns: 1fr;
+    }
+    .nf__plate {
+      display: none;
+    }
+  }
+</style>

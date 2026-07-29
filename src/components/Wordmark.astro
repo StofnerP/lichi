@@ -1,0 +1,77 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  /** Height of the fruit mark in rem. */
+  size?: number;
+}
+
+const { size = 2 } = Astro.props;
+---
+
+<span class="wordmark" style={`--mark: ${size}rem`}>
+  <svg
+    class="wordmark__mark"
+    viewBox="0 0 64 64"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <radialGradient id="wm-shell" cx="0.36" cy="0.3" r="0.8">
+        <stop offset="0%" stop-color="#d4687a"></stop>
+        <stop offset="55%" stop-color="#b3384a"></stop>
+        <stop offset="100%" stop-color="#8b2337"></stop>
+      </radialGradient>
+    </defs>
+    <path
+      d="M 34,22 C 34,13 40,9 47,8"
+      stroke="currentColor"
+      stroke-width="3.2"
+      fill="none"
+      stroke-linecap="round"
+      opacity="0.75"></path>
+    <ellipse cx="47" cy="12" rx="9" ry="5" fill="currentColor" opacity="0.75" transform="rotate(-28 47 12)"
+    ></ellipse>
+    <circle cx="29" cy="39" r="19" fill="url(#wm-shell)"></circle>
+    <g fill="#8b2337" opacity="0.34">
+      <path d="M 29,30 L 32.6,33.6 L 29,37.2 L 25.4,33.6 Z"></path>
+      <path d="M 20,39 L 23.6,42.6 L 20,46.2 L 16.4,42.6 Z"></path>
+      <path d="M 38,39 L 41.6,42.6 L 38,46.2 L 34.4,42.6 Z"></path>
+      <path d="M 29,48 L 32.6,51.6 L 29,55.2 L 25.4,51.6 Z"></path>
+      <path d="M 29,39 L 32.6,42.6 L 29,46.2 L 25.4,42.6 Z"></path>
+    </g>
+    <ellipse cx="23" cy="32" rx="5" ry="3.4" fill="#ffffff" opacity="0.24" transform="rotate(-30 23 32)"
+    ></ellipse>
+  </svg>
+  <span class="wordmark__text">{SITE.name}</span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    color: var(--c-leaf);
+  }
+
+  .wordmark__mark {
+    inline-size: var(--mark);
+    block-size: var(--mark);
+    flex: none;
+  }
+
+  .wordmark__text {
+    font-family: var(--font-display);
+    font-size: calc(var(--mark) * 0.58);
+    font-weight: 600;
+    font-variation-settings: 'SOFT' 30;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+
+  .on-dark .wordmark {
+    color: var(--c-leaf-2);
+  }
+</style>

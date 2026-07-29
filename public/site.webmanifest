@@ -1,0 +1,17 @@
+{
+  "name": "OW Elements",
+  "short_name": "OW Elements",
+  "description": "Lychee grown under glass in Lombardy — the only commercial lychee orchard in Italy.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f2e8",
+  "theme_color": "#12301f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

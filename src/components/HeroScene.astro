@@ -1,0 +1,182 @@
+---
+/**
+ * The five-layer parallax hero.
+ *
+ * Each layer drifts at its own rate. `--px` is the drift as a percentage of the
+ * layer's own height: positive means the layer lags behind the scroll and so
+ * reads as distant, negative means it outruns the scroll and reads as close to
+ * the viewer. See src/styles/motion.css.
+ */
+import sky from '../assets/art/layer-1-sky.svg?url';
+import alps from '../assets/art/layer-2-alps.svg?url';
+import greenhouse from '../assets/art/layer-3-greenhouse.svg?url';
+import canopy from '../assets/art/layer-4-canopy.svg?url';
+import foreground from '../assets/art/layer-5-foreground.svg?url';
+
+// Kept within ±10 — see the overscan note on `.px-layer` in motion.css.
+const layers = [
+  { src: sky, px: 10 },
+  { src: alps, px: 8 },
+  { src: greenhouse, px: 5 },
+  { src: canopy, px: 2 },
+  { src: foreground, px: -6 },
+];
+---
+
+<section class="hero">
+  <div class="hero__scene px-scene">
+    {
+      layers.map(({ src, px }, i) => (
+        <div class="px-layer" style={`--px: ${px}`}>
+          <img src={src} alt="" role="presentation" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="hero__scrim"></div>
+  <div class="hero__fade" aria-hidden="true"></div>
+
+  <div class="wrap wrap--wide hero__inner">
+    <div class="hero__content">
+      <slot />
+    </div>
+  </div>
+
+  <div class="hero__cue" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-block-size: clamp(32rem, 80vh, 46rem);
+    /*
+     * `clip`, not `hidden`. `overflow: hidden` makes this element a scroll
+     * container, which would stop `animation-timeline: view()` from resolving
+     * against the page and silently kill the parallax.
+     */
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .hero__scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #c4d3d6;
+  }
+
+  /*
+   * A parchment wash across the left so the headline sits on paper rather than
+   * on sky. Keeps the dawn palette intact — a dark scrim would flatten it.
+   */
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      var(--c-parchment) 0%,
+      color-mix(in oklab, var(--c-parchment) 88%, transparent) 30%,
+      color-mix(in oklab, var(--c-parchment) 40%, transparent) 52%,
+      transparent 72%
+    );
+  }
+
+  /*
+   * On a phone the scrim runs top-to-bottom instead of left-to-right, and the
+   * content is pinned to the top of the frame — the artwork is a wide landscape,
+   * so a narrow viewport crops to a slice dominated by dark foliage. Keeping the
+   * text in the pale upper band is what holds the contrast.
+   */
+  @media (max-width: 48rem) {
+    .hero {
+      align-items: start;
+    }
+
+    .hero__inner {
+      padding-block: var(--sp-7) var(--sp-9);
+    }
+
+    .hero__scrim {
+      background: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--c-parchment) 95%, transparent) 0%,
+        color-mix(in oklab, var(--c-parchment) 88%, transparent) 45%,
+        color-mix(in oklab, var(--c-parchment) 42%, transparent) 68%,
+        transparent 88%
+      );
+    }
+  }
+
+  /* Softens the hard horizontal cut where the artwork meets the page below. */
+  .hero__fade {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 5rem;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--c-canopy-2) 38%, transparent));
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    padding-block: var(--sp-8);
+  }
+
+  .hero__content {
+    max-width: 36rem;
+  }
+
+  .hero__cue {
+    position: absolute;
+    inset-block-end: var(--sp-6);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    z-index: 2;
+    inline-size: 1px;
+    block-size: 3.5rem;
+    /* Sits over the dark foot of the scene, so it reads light. */
+    background: color-mix(in oklab, #f4efe4 26%, transparent);
+    overflow: clip;
+  }
+
+  .hero__cue span {
+    display: block;
+    inline-size: 1px;
+    block-size: 40%;
+    background: var(--c-crimson-3);
+    animation: cue 2.6s var(--ease) infinite;
+  }
+
+  @keyframes cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(250%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__cue span {
+      animation: none;
+      block-size: 100%;
+      opacity: 0.5;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero__cue {
+      display: none;
+    }
+  }
+</style>

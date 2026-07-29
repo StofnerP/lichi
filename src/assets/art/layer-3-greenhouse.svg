@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350" role="presentation">
+  <defs>
+    <linearGradient id="glassRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf3dd" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#d2a24c" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="glassWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d2a24c" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#f6dcae" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#2f6242" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <!-- Hazy where it meets the foothills, resolving as it comes forward. -->
+      <stop offset="0%" stop-color="#c6ceb6"/>
+      <stop offset="18%" stop-color="#9fb08a"/>
+      <stop offset="55%" stop-color="#6b8a5f"/>
+      <stop offset="100%" stop-color="#2f6242"/>
+    </linearGradient>
+  </defs>
+  <!-- The plain the glasshouses stand in. Starts at the foot of the mountains
+       so no strip of ridge fill shows through, and runs to the bottom of the
+       frame so that when this layer drifts against the orchard layer above it,
+       no gap of sky can open between the two ground planes. -->
+  <rect y="788" width="2400" height="562" fill="url(#field)"/>
+  <g>
+    <polygon points="120,791.44 197.5,730.76 275,791.44 275,791.44 352.5,730.76 430,791.44 430,791.44 507.5,730.76 585,791.44 585,791.44 662.5,730.76 740,791.44" fill="url(#glassRoof)"/>
+    <polyline points="120,791.44 197.5,730.76 275,791.44 275,791.44 352.5,730.76 430,791.44 430,791.44 507.5,730.76 585,791.44 585,791.44 662.5,730.76 740,791.44" fill="none" stroke="#0a1d12" stroke-opacity="0.5" stroke-width="2.05"/>
+    <rect x="120" y="791.44" width="620" height="88.56" fill="url(#glassWall)"/>
+    <g stroke="#0a1d12" stroke-opacity="0.28" stroke-width="1.31"><line x1="120" y1="791.44" x2="120" y2="880"/><line x1="171.67" y1="791.44" x2="171.67" y2="880"/><line x1="223.33" y1="791.44" x2="223.33" y2="880"/><line x1="275" y1="791.44" x2="275" y2="880"/><line x1="326.67" y1="791.44" x2="326.67" y2="880"/><line x1="378.33" y1="791.44" x2="378.33" y2="880"/><line x1="430" y1="791.44" x2="430" y2="880"/><line x1="481.67" y1="791.44" x2="481.67" y2="880"/><line x1="533.33" y1="791.44" x2="533.33" y2="880"/><line x1="585" y1="791.44" x2="585" y2="880"/><line x1="636.67" y1="791.44" x2="636.67" y2="880"/><line x1="688.33" y1="791.44" x2="688.33" y2="880"/><line x1="740" y1="791.44" x2="740" y2="880"/></g>
+    <rect x="120" y="875" width="620" height="7" fill="#0a1d12" opacity="0.55"/>
+  </g>
+  <g>
+    <polygon points="800,772 876,698 952,772 952,772 1028,698 1104,772 1104,772 1180,698 1256,772 1256,772 1332,698 1408,772 1408,772 1484,698 1560,772" fill="url(#glassRoof)"/>
+    <polyline points="800,772 876,698 952,772 952,772 1028,698 1104,772 1104,772 1180,698 1256,772 1256,772 1332,698 1408,772 1408,772 1484,698 1560,772" fill="none" stroke="#0a1d12" stroke-opacity="0.5" stroke-width="2.5"/>
+    <rect x="800" y="772" width="760" height="108" fill="url(#glassWall)"/>
+    <g stroke="#0a1d12" stroke-opacity="0.28" stroke-width="1.6"><line x1="800" y1="772" x2="800" y2="880"/><line x1="850.67" y1="772" x2="850.67" y2="880"/><line x1="901.33" y1="772" x2="901.33" y2="880"/><line x1="952" y1="772" x2="952" y2="880"/><line x1="1002.67" y1="772" x2="1002.67" y2="880"/><line x1="1053.33" y1="772" x2="1053.33" y2="880"/><line x1="1104" y1="772" x2="1104" y2="880"/><line x1="1154.67" y1="772" x2="1154.67" y2="880"/><line x1="1205.33" y1="772" x2="1205.33" y2="880"/><line x1="1256" y1="772" x2="1256" y2="880"/><line x1="1306.67" y1="772" x2="1306.67" y2="880"/><line x1="1357.33" y1="772" x2="1357.33" y2="880"/><line x1="1408" y1="772" x2="1408" y2="880"/><line x1="1458.67" y1="772" x2="1458.67" y2="880"/><line x1="1509.33" y1="772" x2="1509.33" y2="880"/><line x1="1560" y1="772" x2="1560" y2="880"/></g>
+    <rect x="800" y="875" width="760" height="7" fill="#0a1d12" opacity="0.55"/>
+  </g>
+  <g>
+    <polygon points="1620,782.8 1702.5,716.2 1785,782.8 1785,782.8 1867.5,716.2 1950,782.8 1950,782.8 2032.5,716.2 2115,782.8 2115,782.8 2197.5,716.2 2280,782.8" fill="url(#glassRoof)"/>
+    <polyline points="1620,782.8 1702.5,716.2 1785,782.8 1785,782.8 1867.5,716.2 1950,782.8 1950,782.8 2032.5,716.2 2115,782.8 2115,782.8 2197.5,716.2 2280,782.8" fill="none" stroke="#0a1d12" stroke-opacity="0.5" stroke-width="2.25"/>
+    <rect x="1620" y="782.8" width="660" height="97.2" fill="url(#glassWall)"/>
+    <g stroke="#0a1d12" stroke-opacity="0.28" stroke-width="1.44"><line x1="1620" y1="782.8" x2="1620" y2="880"/><line x1="1675" y1="782.8" x2="1675" y2="880"/><line x1="1730" y1="782.8" x2="1730" y2="880"/><line x1="1785" y1="782.8" x2="1785" y2="880"/><line x1="1840" y1="782.8" x2="1840" y2="880"/><line x1="1895" y1="782.8" x2="1895" y2="880"/><line x1="1950" y1="782.8" x2="1950" y2="880"/><line x1="2005" y1="782.8" x2="2005" y2="880"/><line x1="2060" y1="782.8" x2="2060" y2="880"/><line x1="2115" y1="782.8" x2="2115" y2="880"/><line x1="2170" y1="782.8" x2="2170" y2="880"/><line x1="2225" y1="782.8" x2="2225" y2="880"/><line x1="2280" y1="782.8" x2="2280" y2="880"/></g>
+    <rect x="1620" y="875" width="660" height="7" fill="#0a1d12" opacity="0.55"/>
+  </g>
+</svg>

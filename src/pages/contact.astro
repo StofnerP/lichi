@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Pending from '../components/Pending.astro';
+import { SITE, isPending } from '../data/site';
+
+const { email, phone } = SITE.contact;
+---
+
+<Base
+  title="Contact"
+  description="Get in touch with OW Elements about buying lychees, restaurant and retail supply, visiting the farm, or press enquiries."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Get in touch"
+    lead="Trade orders are agreed before the season starts. Everything else, whenever suits."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="layout">
+        <div class="form" data-reveal>
+          <ContactForm />
+        </div>
+
+        <aside class="aside" data-reveal style="--i: 1">
+          <div class="aside__block">
+            <h2>Direct</h2>
+            <ul class="plain">
+              <li>
+                {
+                  isPending(email) ? (
+                    <Pending value={email} />
+                  ) : (
+                    <a href={`mailto:${email}`}>{email}</a>
+                  )
+                }
+              </li>
+              <li>
+                {
+                  isPending(phone) ? (
+                    <Pending value={phone} />
+                  ) : (
+                    <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
+                  )
+                }
+              </li>
+            </ul>
+          </div>
+
+          <div class="aside__block">
+            <h2>Address</h2>
+            <address>
+              <Pending value={SITE.address.street} /><br />
+              <Pending value={SITE.address.postalCode} />
+              {SITE.address.locality} ({SITE.address.province})<br />
+              {SITE.address.country}
+            </address>
+          </div>
+
+          <div class="aside__block">
+            <h2>When we reply</h2>
+            <p>
+              Within a couple of days for most of the year. During the six weeks of harvest,
+              considerably slower — everyone who would answer the phone is out picking. If it is
+              urgent and it is July, phone rather than email.
+            </p>
+          </div>
+
+          <div class="aside__block">
+            <h2>Trade enquiries</h2>
+            <p>
+              Restaurants, greengrocers and market traders: get in touch in spring. The crop is
+              allocated before picking starts, and by the time the first fruit is ready there is
+              usually nothing uncommitted left.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .aside {
+    display: grid;
+    gap: var(--sp-6);
+    padding: var(--sp-6);
+    background: var(--bg-alt);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--rule);
+  }
+
+  .aside__block h2 {
+    font-family: var(--font-body);
+    font-size: var(--t--1);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-block-end: var(--sp-3);
+  }
+
+  .aside__block p {
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.7;
+  }
+
+  .aside address {
+    font-style: normal;
+    font-size: var(--t--1);
+    line-height: 1.8;
+  }
+
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--t--1);
+    line-height: 1.9;
+  }
+
+  @media (max-width: 62rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

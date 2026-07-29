@@ -1,0 +1,183 @@
+---
+/**
+ * The orchard year. Rendered as a definition list so it reads correctly to a
+ * screen reader in plain language, with the bars layered on top as decoration.
+ */
+const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+
+const PHASES = [
+  {
+    name: 'Cool rest',
+    months: 'November – January',
+    from: 11,
+    to: 13, // wraps into January
+    tone: 'rest',
+    detail:
+      'Night temperatures are let down to 8–12 °C. Lychee will not set flower buds without a cool, dry spell, so this is the one time of year the glass works to keep heat out rather than in.',
+  },
+  {
+    name: 'Flowering',
+    months: 'February – March',
+    from: 2,
+    to: 4,
+    tone: 'bloom',
+    detail:
+      'Panicles open across three or four weeks. Two hives per house go in as the first flowers break.',
+  },
+  {
+    name: 'Fruit set',
+    months: 'April – May',
+    from: 4,
+    to: 6,
+    tone: 'set',
+    detail:
+      'The heavy drop. A panicle that carried two hundred flowers will finish with ten or fifteen fruit, and thinning by hand decides the size of everything that stays.',
+  },
+  {
+    name: 'Harvest',
+    months: 'Late June – early August',
+    // Grid line numbers must be integers — a fractional `to` invalidates the
+    // whole `grid-column` declaration and the bar falls back to auto placement.
+    from: 6,
+    to: 9,
+    tone: 'harvest',
+    detail:
+      'Six weeks, picked by hand into crates, cooled the same afternoon. Lychee does not ripen after picking, so every panicle is cut only once it is ready.',
+  },
+  {
+    name: 'Pruning and flush',
+    months: 'August – October',
+    from: 8,
+    to: 11,
+    tone: 'flush',
+    detail:
+      'Cut back immediately after picking. The new growth that hardens off before winter is what carries next year’s crop.',
+  },
+];
+---
+
+<div class="cal">
+  <div class="cal__months" aria-hidden="true">
+    {MONTHS.map((m, i) => <span style={`grid-column: ${i + 1}`}>{m}</span>)}
+  </div>
+
+  <dl class="cal__list">
+    {
+      PHASES.map((p) => (
+        <div class="cal__row" data-tone={p.tone}>
+          <dt class="cal__name">
+            {p.name}
+            <span class="cal__when">{p.months}</span>
+          </dt>
+          <dd class="cal__detail">{p.detail}</dd>
+          <div
+            class="cal__bar"
+            aria-hidden="true"
+            style={`--from: ${p.from}; --to: ${p.to}`}
+          />
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .cal {
+    --track: 12;
+  }
+
+  .cal__months {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2px;
+    margin-block-end: var(--sp-3);
+    font-size: var(--t--1);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--fg-faint);
+    text-align: center;
+  }
+
+  .cal__list {
+    margin: 0;
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .cal__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--sp-2) var(--sp-6);
+    align-items: start;
+    padding: var(--sp-4) 0;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  /* The bar sits in its own 12-column track behind the text. */
+  .cal__bar {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 3px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    pointer-events: none;
+  }
+
+  .cal__bar::after {
+    content: '';
+    grid-column: calc(var(--from)) / calc(var(--to));
+    background: var(--tone);
+    border-radius: 2px;
+  }
+
+  .cal__row[data-tone='rest'] {
+    --tone: #7f93a4;
+  }
+  .cal__row[data-tone='bloom'] {
+    --tone: var(--c-leaf-2);
+  }
+  .cal__row[data-tone='set'] {
+    --tone: var(--c-leaf);
+  }
+  .cal__row[data-tone='harvest'] {
+    --tone: var(--c-crimson);
+  }
+  .cal__row[data-tone='flush'] {
+    --tone: var(--c-gold);
+  }
+
+  .cal__name {
+    font-family: var(--font-display);
+    font-size: var(--t-1);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .cal__when {
+    display: block;
+    margin-block-start: var(--sp-1);
+    font-family: var(--font-body);
+    font-size: var(--t--1);
+    font-weight: 500;
+    color: var(--tone);
+  }
+
+  .cal__detail {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.7;
+    max-width: 62ch;
+  }
+
+  @media (max-width: 46rem) {
+    .cal__row {
+      grid-template-columns: 1fr;
+    }
+    .cal__months {
+      display: none;
+    }
+  }
+</style>

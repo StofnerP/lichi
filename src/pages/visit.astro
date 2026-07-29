@@ -1,0 +1,294 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import Pending from '../components/Pending.astro';
+import { SITE, isPending, lcFirst } from '../data/site';
+
+import farmGate from '../assets/photos/farm-gate.jpg';
+
+const { email, phone } = SITE.contact;
+---
+
+<Base
+  title="Visit"
+  description="The farm shop at OW Elements opens during the lychee harvest, from late June to early August. Opening hours, directions and what to expect."
+>
+  <PageHeader
+    eyebrow="Visit"
+    title="Open during harvest, and only then"
+    lead="Six weeks a year the shop is open and there is fruit to buy. The rest of the year there is genuinely nothing here to see."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cols">
+        <div class="card" data-reveal>
+          <h2>Opening hours</h2>
+          <p class="card__note">{SITE.hours.note}</p>
+          <dl class="hours">
+            {
+              SITE.hours.days.map((d) => (
+                <div>
+                  <dt>{d.day}</dt>
+                  <dd>
+                    {d.open}–{d.close}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="card__foot">
+            Harvest runs {lcFirst(SITE.season.harvest)}. Exact opening and closing dates move
+            by a week or two each year with the season — check before travelling.
+          </p>
+        </div>
+
+        <div class="card" data-reveal style="--i: 1">
+          <h2>Finding us</h2>
+          <address>
+            <Pending value={SITE.address.street} /><br />
+            <Pending value={SITE.address.postalCode} />
+            {SITE.address.locality} ({SITE.address.province})<br />
+            {SITE.address.country}
+          </address>
+          <p class="card__foot">
+            {SITE.address.locality} is a short drive from Milan. There is parking at the gate for a
+            handful of cars. The last stretch is a farm track — passable in anything, but slow.
+          </p>
+          <ul class="contacts">
+            <li>
+              <span>Email</span>
+              {
+                isPending(email) ? (
+                  <Pending value={email} />
+                ) : (
+                  <a href={`mailto:${email}`}>{email}</a>
+                )
+              }
+            </li>
+            <li>
+              <span>Phone</span>
+              {
+                isPending(phone) ? (
+                  <Pending value={phone} />
+                ) : (
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
+                )
+              }
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={farmGate}
+    alt="The farm gate and shop at OW Elements as a visitor first sees it"
+    px={9}
+  />
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">What to expect</p>
+          <h2>A working farm in its busiest six weeks</h2>
+        </div>
+        <ul class="expect" data-reveal style="--i: 1">
+          <li>
+            <h3>Fruit sold by the kilo</h3>
+            <p>
+              Cut that morning, still on the panicle, in whatever cultivars are ready that week.
+              Bring a box or a bag — we do not have much packaging and would rather not use it.
+            </p>
+          </li>
+          <li>
+            <h3>Taste before you buy</h3>
+            <p>
+              There is always something open on the counter. The four cultivars are genuinely
+              different from each other and most people arrive not knowing they have a preference.
+            </p>
+          </li>
+          <li>
+            <h3>The houses, if we are free</h3>
+            <p>
+              Not a scheduled tour, and not a promise. If it is quiet and someone can walk you
+              through, they will. In the middle of picking, they cannot.
+            </p>
+          </li>
+          <li>
+            <h3>No café, no shop beyond the fruit</h3>
+            <p>
+              There is nowhere to eat here and nothing else to buy. Ambrosio and the surrounding
+              villages have both, five minutes away.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose" data-reveal>
+        <h2>Coming as a group</h2>
+        <p>
+          Groups of more than about eight need to be arranged in advance — the shop is small and
+          during picking there is heavy traffic in and out of the yard. Schools, growers'
+          associations and horticulture students are welcome outside the harvest window too, when
+          there is more time to actually explain what is going on.
+        </p>
+
+        <h2>Buying for a restaurant or shop</h2>
+        <p>
+          Trade orders work differently: we agree quantities before the season starts, because the
+          crop is finite and it is allocated by the time picking begins. If you want fruit for a
+          kitchen or a counter this year, the conversation needs to happen in spring, not in July.
+        </p>
+      </div>
+
+      <div class="actions cta" data-reveal>
+        <a class="btn" href="/contact">
+          Get in touch
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="/lychees">What is in season</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+  }
+
+  .card {
+    padding: var(--sp-6);
+    background: var(--bg-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+  }
+
+  .card h2 {
+    font-size: var(--t-2);
+  }
+
+  .card__note {
+    margin-block-start: var(--sp-3);
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+  }
+
+  .card__foot {
+    margin-block-start: var(--sp-5);
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.7;
+  }
+
+  .card address {
+    margin-block-start: var(--sp-5);
+    font-style: normal;
+    font-size: var(--t-1);
+    line-height: 1.8;
+  }
+
+  .hours {
+    margin: var(--sp-5) 0 0;
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .hours > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-block: var(--sp-3);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .hours dt {
+    font-weight: 600;
+  }
+
+  .hours dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-muted);
+  }
+
+  .contacts {
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--sp-3);
+    font-size: var(--t--1);
+  }
+
+  .contacts li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    align-items: baseline;
+  }
+
+  .contacts span {
+    inline-size: 4rem;
+    flex: none;
+    color: var(--fg-faint);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    font-size: 0.85em;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .split h2 {
+    max-width: 15ch;
+  }
+
+  .expect {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .expect h3 {
+    font-size: var(--t-1);
+    margin-block-end: var(--sp-3);
+  }
+
+  .expect p {
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.75;
+  }
+
+  .cta {
+    margin-block-start: var(--sp-7);
+  }
+
+  @media (max-width: 60rem) {
+    .cols,
+    .split,
+    .expect {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

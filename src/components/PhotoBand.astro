@@ -1,0 +1,78 @@
+---
+/**
+ * A full-bleed photograph that drifts as the page scrolls.
+ *
+ * The image is one of the slots in src/assets/photos — drop a real photo in at
+ * the same filename and it appears here with no code change. See PHOTOS.md.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Drift magnitude, percent of the layer's height. Higher reads as further away. */
+  px?: number;
+  /** Band height. */
+  height?: string;
+  /** Darkens the photo so overlaid text stays legible. */
+  scrim?: boolean;
+}
+
+const { src, alt, px = 10, height = 'clamp(20rem, 46vh, 34rem)', scrim = false } = Astro.props;
+const hasContent = Astro.slots.has('default');
+---
+
+<figure class="band px-scene" style={`--band-h: ${height}`}>
+  <div class="px-layer" style={`--px: ${px}`}>
+    <Image src={src} alt={alt} widths={[900, 1400, 2000]} sizes="100vw" loading="lazy" />
+  </div>
+
+  {(scrim || hasContent) && <div class="band__scrim"></div>}
+
+  {
+    hasContent && (
+      <figcaption class="band__content on-dark">
+        <div class="wrap wrap--wide">
+          <slot />
+        </div>
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .band {
+    position: relative;
+    display: grid;
+    align-items: end;
+    margin: 0;
+    min-block-size: var(--band-h);
+    /* See HeroScene — `clip` keeps `view()` resolving against the page. */
+    overflow: clip;
+    background: var(--c-canopy);
+  }
+
+  .band__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, #060d08 78%, transparent) 0%,
+      color-mix(in oklab, #060d08 42%, transparent) 38%,
+      transparent 72%
+    );
+  }
+
+  /* Sits over the photograph, so it takes `.on-dark`'s text colours but not its
+     background — the image is the backdrop. */
+  .band__content {
+    position: relative;
+    z-index: 2;
+    padding-block: var(--sp-7);
+    background: transparent;
+    color: #f4efe4;
+  }
+</style>

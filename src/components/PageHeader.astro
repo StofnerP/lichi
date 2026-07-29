@@ -1,0 +1,44 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {lead && <p class="page-header__lead">{lead}</p>}
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: var(--sp-8) var(--sp-7);
+    border-block-end: 1px solid var(--rule);
+    background:
+      radial-gradient(
+        ellipse 60% 100% at 85% 0%,
+        color-mix(in oklab, var(--c-blush) 55%, transparent),
+        transparent 70%
+      ),
+      var(--bg);
+  }
+
+  .page-header h1 {
+    max-width: 18ch;
+    font-size: var(--t-5);
+  }
+
+  .page-header__lead {
+    margin-block-start: var(--sp-5);
+    font-size: var(--t-1);
+    line-height: 1.5;
+    color: var(--fg-muted);
+    max-width: 52ch;
+  }
+</style>

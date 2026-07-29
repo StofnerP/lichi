@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import VarietyCard from '../components/VarietyCard.astro';
+import HarvestCalendar from '../components/HarvestCalendar.astro';
+import { VARIETIES } from '../data/varieties';
+import { SITE, lcFirst } from '../data/site';
+
+import fruitCluster from '../assets/photos/fruit-cluster.jpg';
+import harvestHands from '../assets/photos/harvest-hands.jpg';
+---
+
+<Base
+  title="Our Lychees"
+  description="Four lychee cultivars grown under glass in Lombardy — Tai So, Kwai May Pink, Salathiel and Wai Chee — picked in sequence across six weeks from late June."
+>
+  <PageHeader
+    eyebrow="Our lychees"
+    title="Four cultivars, picked in sequence"
+    lead="Planted so the harvest spreads across six weeks rather than arriving all at once. Each one tastes noticeably different from the next."
+  />
+
+  <section class="section">
+    <div class="wrap wrap--wide">
+      <div class="grid">
+        {VARIETIES.map((v, i) => <VarietyCard variety={v} index={i % 2} headingLevel={2} />)}
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={fruitCluster}
+    alt="A cluster of ripe lychees on the branch, shell tubercles sharply defined"
+    px={9}
+  />
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">The one thing to know</p>
+          <h2>It does not ripen after picking</h2>
+        </div>
+        <div class="split__body" data-reveal style="--i: 1">
+          <p>
+            A lychee cut green stays green. There is no ripening on the way to you, no softening in
+            a bowl, no window in which it improves. Whatever sugar and aroma the fruit has when the
+            panicle is cut is all it will ever have — which is why almost every lychee sold in
+            Europe is a disappointment, and why we cut each panicle only once it is ready.
+          </p>
+          <p>
+            The shell is the other half of the problem. Within about three days of picking it dries
+            and browns, from bright red to dull rust. The flesh inside is still perfectly good for
+            a while after that, but the fruit stops looking like something anyone wants to buy.
+            Refrigeration slows it; nothing stops it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Handling</p>
+        <h2>How to keep it at its best</h2>
+      </header>
+
+      <ol class="tips">
+        <li data-reveal style="--i: 0">
+          <h3>Keep it cold, keep it humid</h3>
+          <p>
+            The bottom shelf of the fridge, in a bag or closed box. Cold slows the browning; the
+            enclosed air stops the shell drying out. Loose on an open shelf is the worst case.
+          </p>
+        </li>
+        <li data-reveal style="--i: 1">
+          <h3>Leave it on the stem</h3>
+          <p>
+            Fruit still attached to the panicle keeps two to three days longer than fruit pulled
+            off. Break them away as you eat them, not when you get home.
+          </p>
+        </li>
+        <li data-reveal style="--i: 2">
+          <h3>Serve it cool, not cold</h3>
+          <p>
+            Twenty minutes out of the fridge. Straight from cold the aromatics are muted and you
+            lose most of what makes a fresh lychee different from a tinned one.
+          </p>
+        </li>
+        <li data-reveal style="--i: 3">
+          <h3>Freeze the surplus whole</h3>
+          <p>
+            Unpeeled, in a bag, straight into the freezer. They come out somewhere between a sorbet
+            and a fresh fruit, and they keep for months. Peel them while still frozen.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={harvestHands}
+    alt="Hands cutting a panicle of ripe lychees into a picking crate"
+    px={8}
+    height="clamp(18rem, 40vh, 28rem)"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">The orchard year</p>
+        <h2>When everything happens</h2>
+        <p class="lead">
+          Harvest is {lcFirst(SITE.season.harvest)} — around {SITE.season.harvestWeeks} weeks. The
+          rest of the year is what makes it possible.
+        </p>
+      </header>
+      <div data-reveal style="--i: 1">
+        <HarvestCalendar />
+      </div>
+
+      <div class="cta" data-reveal>
+        <h2>Want some?</h2>
+        <p>The farm shop opens during harvest. Restaurants and greengrocers, get in touch.</p>
+        <div class="actions">
+          <a class="btn" href="/visit">
+            Visit the farm
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="/contact">Trade enquiries</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: var(--sp-5);
+  }
+
+  .section-head {
+    max-width: 46rem;
+    margin-block-end: var(--sp-7);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .split h2 {
+    max-width: 14ch;
+  }
+
+  .split__body {
+    display: grid;
+    gap: var(--sp-5);
+    color: var(--fg-muted);
+  }
+
+  .tips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--sp-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tips li {
+    padding-block-start: var(--sp-4);
+    border-block-start: 2px solid var(--accent);
+  }
+
+  .tips h3 {
+    font-size: var(--t-1);
+    margin-block-end: var(--sp-3);
+  }
+
+  .tips p {
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.75;
+  }
+
+  .cta {
+    margin-block-start: var(--sp-9);
+    padding-block-start: var(--sp-7);
+    border-block-start: 1px solid var(--rule);
+    display: grid;
+    gap: var(--sp-4);
+    justify-items: start;
+  }
+
+  .cta p {
+    color: var(--fg-muted);
+  }
+
+  .cta .actions {
+    margin-block-start: var(--sp-3);
+  }
+
+  @media (max-width: 60rem) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

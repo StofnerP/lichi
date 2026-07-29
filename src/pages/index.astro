@@ -1,0 +1,357 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroScene from '../components/HeroScene.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import Stats from '../components/Stats.astro';
+import HarvestCalendar from '../components/HarvestCalendar.astro';
+import VarietyCard from '../components/VarietyCard.astro';
+import { SITE } from '../data/site';
+import { VARIETIES } from '../data/varieties';
+
+import greenhouseExterior from '../assets/photos/greenhouse-exterior.jpg';
+import fruitCluster from '../assets/photos/fruit-cluster.jpg';
+import botanical from '../assets/art/lychee-botanical.svg?url';
+
+const preview = VARIETIES.slice(0, 3);
+---
+
+<Base
+  title="Home"
+  description={SITE.shortDescription}
+>
+  <HeroScene>
+    <p class="eyebrow">Ambrosio · Lombardy</p>
+    <h1>The only lychee orchard in Italy</h1>
+    <p class="lead">
+      Six hundred trees under glass outside Milan. Six weeks of harvest a year. Fruit picked
+      ripe and eaten within days — not shipped green from twelve thousand kilometres away.
+    </p>
+    <div class="actions">
+      <a class="btn" href="/lychees">
+        See the harvest
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost" href="/orchard">How it grows here</a>
+    </div>
+  </HeroScene>
+
+  <!-- ── The claim ──────────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="intro">
+        <div data-reveal>
+          <p class="eyebrow">What this is</p>
+          <h2>Lychee should not grow here. It does, because we built it a climate.</h2>
+        </div>
+        <div class="intro__body" data-reveal style="--i: 1">
+          <p>
+            Litchi chinensis wants a subtropical winter — cool and dry enough to set flower buds,
+            never cold enough to freeze. Sicily and Calabria can just about offer that outdoors.
+            The Po valley cannot: our January nights go well below zero, and an unprotected
+            lychee would be dead in its first winter.
+          </p>
+          <p>
+            So the orchard lives in three glasshouses. Not a novelty — a working farm, with a real
+            crop, a real season, and fruit that goes to Milanese kitchens the same week it is cut.
+            As far as we know, nobody else in Italy grows lychee commercially at this latitude.
+          </p>
+        </div>
+      </div>
+
+      <div class="intro__stats">
+        <Stats
+          items={[
+            { value: String(SITE.facts.trees), label: 'Trees', note: 'Four cultivars, planted from 2016' },
+            { value: String(SITE.facts.greenhouses), label: 'Glasshouses', note: `${SITE.facts.hectares} hectares under cover` },
+            { value: `${SITE.season.harvestWeeks} weeks`, label: 'Harvest', note: 'Late June into early August' },
+            { value: String(SITE.firstHarvest), label: 'First crop', note: 'Five years from planting to fruit' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={greenhouseExterior}
+    alt="The glasshouses at OW Elements, seen across the field from the road"
+    px={9}
+    scrim
+  >
+    <p class="band-quote">
+      Three spans of glass on two and a half hectares, with the Alps on the horizon behind them.
+    </p>
+  </PhotoBand>
+
+  <!-- ── Under glass ────────────────────────────────────────────────────── -->
+  <section class="section on-dark panel">
+    <div class="wrap">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">The orchard</p>
+          <h2>A winter we control to the degree</h2>
+          <p class="lead">
+            The hard part is not keeping a lychee warm. It is making it cold enough, at the right
+            time, for exactly long enough.
+          </p>
+          <div class="actions">
+            <a class="btn" href="/orchard">
+              Inside the glasshouses
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <ul class="points" data-reveal style="--i: 1">
+          <li>
+            <h3>Cool, not cold</h3>
+            <p>
+              From November the houses are vented down to 8–12 °C at night and held dry. Without
+              that rest the trees put on leaf instead of flower, and there is no crop at all.
+            </p>
+          </li>
+          <li>
+            <h3>Heat when it counts</h3>
+            <p>
+              Frost protection runs on a biomass boiler and the thermal mass of the floor. We heat
+              to survive February, not to force an early season.
+            </p>
+          </li>
+          <li>
+            <h3>Bees under glass</h3>
+            <p>
+              Two hives per house go in as the panicles open. Lychee flowers are small, unshowy and
+              entirely dependent on insects — no bees, no fruit.
+            </p>
+          </li>
+          <li>
+            <h3>Water, measured</h3>
+            <p>
+              Drip irrigation on soil-moisture sensors, fed by collected roof runoff. A closed roof
+              turns out to be a very large rainwater catchment.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── The year ───────────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">The orchard year</p>
+        <h2>Everything happens in a narrow window</h2>
+        <p class="lead">
+          One crop a year, and most of the work sits either side of it. The picking itself is six
+          weeks.
+        </p>
+      </header>
+      <div data-reveal style="--i: 1">
+        <HarvestCalendar />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Varieties ──────────────────────────────────────────────────────── -->
+  <section class="section section--tight varieties">
+    <div class="wrap wrap--wide">
+      <header class="section-head section-head--row" data-reveal>
+        <div>
+          <p class="eyebrow">What we grow</p>
+          <h2>Four cultivars, picked in sequence</h2>
+        </div>
+        <a class="btn btn--ghost" href="/lychees">
+          All four in detail
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </header>
+
+      <div class="variety-grid">
+        {preview.map((v, i) => <VarietyCard variety={v} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={fruitCluster}
+    alt="A ripe cluster of lychees still on the branch, shell texture visible in close detail"
+    px={9}
+    height="clamp(18rem, 40vh, 28rem)"
+  />
+
+  <!-- ── Where to get it ────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split split--balanced">
+        <div data-reveal>
+          <p class="eyebrow">Where to find it</p>
+          <h2>Sold at the gate, and to kitchens that can use it fast</h2>
+          <p>
+            Lychee does not ripen after picking and does not keep. Within three days the shell
+            browns; the fruit underneath is still good, but it no longer looks like the thing
+            you want to put in front of a customer. That single fact decides how we sell.
+          </p>
+          <p>
+            So there is no supermarket listing and no export. The crop goes to the farm shop during
+            harvest, to a short list of restaurants and greengrocers in and around Milan, and to
+            two market stalls. When it is gone, it is gone until next June.
+          </p>
+          <div class="actions">
+            <a class="btn" href="/visit">
+              Visit during harvest
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href="/contact">Trade enquiries</a>
+          </div>
+        </div>
+
+        <figure class="plate" data-reveal style="--i: 1">
+          <img src={botanical} alt="Botanical drawing of a lychee: leaf spray, whole fruit, and a fruit cut in half showing the flesh and seed" width="720" height="900" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--sp-7) var(--sp-8);
+    align-items: start;
+  }
+
+  .intro h2 {
+    max-width: 16ch;
+  }
+
+  .intro__body {
+    display: grid;
+    gap: var(--sp-5);
+    color: var(--fg-muted);
+    padding-block-start: var(--sp-5);
+  }
+
+  .intro__stats {
+    margin-block-start: var(--sp-8);
+    padding-block-start: var(--sp-7);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .panel {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .split--balanced {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+
+  .split .lead {
+    margin-block-start: var(--sp-5);
+  }
+
+  .split .actions {
+    margin-block-start: var(--sp-6);
+  }
+
+  .split p + p {
+    margin-block-start: var(--sp-5);
+  }
+
+  .split > div > p:not(.eyebrow):not(.lead) {
+    color: var(--fg-muted);
+    max-width: 54ch;
+  }
+
+  .points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .points h3 {
+    font-size: var(--t-1);
+    margin-block-end: var(--sp-3);
+  }
+
+  .points p {
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.7;
+  }
+
+  .section-head {
+    max-width: 46rem;
+    margin-block-end: var(--sp-7);
+  }
+
+  .section-head--row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    max-width: none;
+  }
+
+  .varieties {
+    background: var(--bg-alt);
+  }
+
+  .variety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: var(--sp-5);
+  }
+
+  .band-quote {
+    font-family: var(--font-display);
+    font-size: var(--t-2);
+    line-height: 1.3;
+    max-width: 26ch;
+    font-variation-settings: 'SOFT' 26;
+  }
+
+  .plate {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--sp-6);
+  }
+
+  .plate img {
+    inline-size: min(100%, 22rem);
+    block-size: auto;
+  }
+
+  @media (max-width: 60rem) {
+    .intro,
+    .split,
+    .split--balanced,
+    .points {
+      grid-template-columns: 1fr;
+    }
+    .intro__body {
+      padding-block-start: 0;
+    }
+    .section-head--row {
+      flex-direction: column;
+      align-items: start;
+    }
+    .plate {
+      order: -1;
+      padding: 0 0 var(--sp-6);
+    }
+  }
+</style>

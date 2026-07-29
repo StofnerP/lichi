@@ -1,0 +1,210 @@
+---
+import { SITE, NAV, LEGAL_NAV, isPending } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import Pending from './Pending.astro';
+
+const year = new Date().getFullYear();
+const { email, phone } = SITE.contact;
+---
+
+<footer class="site-footer on-dark">
+  <div class="wrap wrap--wide">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Wordmark size={2.4} />
+        <p class="site-footer__blurb">{SITE.shortDescription}</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2>Visit</h2>
+        <address>
+          <Pending value={SITE.address.street} /><br />
+          <Pending value={SITE.address.postalCode} />
+          {SITE.address.locality} ({SITE.address.province})<br />
+          {SITE.address.country}
+        </address>
+        <p class="site-footer__note">{SITE.hours.note}</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2>Contact</h2>
+        <ul class="site-footer__plain">
+          <li>
+            {
+              isPending(email) ? (
+                <Pending value={email} />
+              ) : (
+                <a href={`mailto:${email}`}>{email}</a>
+              )
+            }
+          </li>
+          <li>
+            {
+              isPending(phone) ? (
+                <Pending value={phone} />
+              ) : (
+                <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
+              )
+            }
+          </li>
+        </ul>
+        {
+          SITE.social.length > 0 && (
+            <ul class="site-footer__plain">
+              {SITE.social.map((s) => (
+                <li>
+                  <a href={s.url} rel="me noopener">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div class="site-footer__col">
+        <h2>Explore</h2>
+        <ul class="site-footer__plain">
+          {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p class="site-footer__company">
+        <Pending value={SITE.legal.legalName} />
+        <span class="site-footer__sep">·</span>
+        P.IVA <Pending value={SITE.legal.vatId} />
+        <span class="site-footer__sep">·</span>
+        REA <Pending value={SITE.legal.reaNumber} />
+      </p>
+
+      <nav aria-label="Legal">
+        <ul class="site-footer__plain site-footer__plain--row">
+          {LEGAL_NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <p class="site-footer__copy">© {year} {SITE.name}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg);
+    color: var(--fg);
+    padding-block: var(--sp-8) var(--sp-6);
+    /* The shell motif, at the threshold of visibility. */
+    background-image: radial-gradient(
+      circle at 20% -10%,
+      color-mix(in oklab, var(--c-leaf) 32%, transparent),
+      transparent 55%
+    );
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: var(--sp-7) var(--sp-6);
+    padding-block-end: var(--sp-7);
+  }
+
+  .site-footer__blurb {
+    margin-block-start: var(--sp-4);
+    max-width: 34ch;
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.6;
+  }
+
+  .site-footer__col h2 {
+    font-family: var(--font-body);
+    font-size: var(--t--1);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--c-leaf-2);
+    margin-block-end: var(--sp-4);
+  }
+
+  .site-footer__col address {
+    font-style: normal;
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.8;
+  }
+
+  .site-footer__note {
+    margin-block-start: var(--sp-3);
+    font-size: var(--t--1);
+    color: var(--fg-faint);
+    max-width: 26ch;
+  }
+
+  .site-footer__plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--t--1);
+    line-height: 1.9;
+    color: var(--fg-muted);
+  }
+
+  .site-footer__plain + .site-footer__plain {
+    margin-block-start: var(--sp-4);
+  }
+
+  .site-footer__plain a {
+    text-decoration: none;
+  }
+
+  .site-footer__plain a:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer__plain--row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3) var(--sp-6);
+    padding-block-start: var(--sp-5);
+    border-block-start: 1px solid var(--rule);
+    font-size: var(--t--1);
+    color: var(--fg-faint);
+  }
+
+  .site-footer__company {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .site-footer__sep {
+    opacity: 0.5;
+  }
+
+  @media (max-width: 62rem) {
+    .site-footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .site-footer__top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

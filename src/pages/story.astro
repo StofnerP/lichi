@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { Image } from 'astro:assets';
+import { SITE } from '../data/site';
+
+import founder from '../assets/photos/founder-portrait.jpg';
+import harvestHands from '../assets/photos/harvest-hands.jpg';
+
+const timeline = [
+  {
+    year: '2014',
+    title: 'A bad idea, on paper',
+    body:
+      'The first plan was avocados, which half of Sicily was planting at the time and which would have been the sensible choice. Lychee came up because it was the one subtropical fruit nobody in Italy was selling fresh and in good condition — and because a tree that needs a cold winter is, oddly, a better fit for Lombardy than one that does not.',
+  },
+  {
+    year: '2016',
+    title: 'First house, first sixty trees',
+    body:
+      'One span of glass and sixty grafted trees from a nursery in Queensland, in four cultivars, planted to find out which of them would flower under a manufactured winter. Two of the four did, reliably. Those two are still the bulk of the orchard.',
+  },
+  {
+    year: '2019',
+    title: 'Houses two and three',
+    body:
+      'Built on what the first four seasons had taught us: taller, better vented, and designed around losing heat in November rather than gaining it in February. The planting went to six hundred trees.',
+  },
+  {
+    year: String(SITE.firstHarvest),
+    title: 'The first crop worth selling',
+    body:
+      'Lychee takes about five years from planting to a commercial yield, and the wait is not negotiable. The first real harvest went almost entirely to a handful of restaurants in Milan who had been told for years that it was coming.',
+  },
+  {
+    year: 'Now',
+    title: 'Six weeks a year',
+    body:
+      'The orchard is mature, the season is predictable, and the crop still sells out. We have no plans to get much bigger — a fruit this fragile only works when the person growing it can still pick it themselves.',
+  },
+];
+---
+
+<Base
+  title="Story"
+  description="How Italy's only commercial lychee orchard came to be planted in Lombardy — from a bad idea on paper in 2014 to a mature crop under glass."
+>
+  <PageHeader
+    eyebrow="Story"
+    title="Why anyone would plant lychee in Lombardy"
+    lead="It started as the wrong answer to a straightforward question, and turned out to be the right one."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="opening">
+        <figure class="portrait" data-reveal>
+          <Image
+            src={founder}
+            alt="The grower standing among the lychee trees inside one of the glasshouses"
+            widths={[500, 900]}
+            sizes="(max-width: 60rem) 100vw, 26rem"
+            loading="eager"
+          />
+        </figure>
+
+        <div class="opening__body" data-reveal style="--i: 1">
+          <p class="opening__pull">
+            Everyone we spoke to in the first year told us the same thing: the tree will not flower.
+          </p>
+          <p>
+            They were right, more or less. A lychee kept comfortable through a Lombard winter — in a
+            heated house, at a nice steady fifteen degrees — puts out leaf after leaf and never a
+            single panicle. We spent two seasons proving that ourselves, which is an expensive way
+            to learn something you have been told.
+          </p>
+          <p>
+            What changed the farm was reading the problem backwards. The glass was not there to keep
+            the trees warm. It was there to let us decide, precisely, how cold they got and for how
+            long — a dry, ten-week rest in the range where the tree stops growing and starts setting
+            bud, and then frost protection and nothing more. Once we started venting the houses in
+            November instead of sealing them, the trees flowered.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    src={harvestHands}
+    alt="A full crate of freshly cut lychee panicles at the end of a picking row"
+    px={9}
+  />
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">How it went</p>
+        <h2>Twelve years, five of them waiting</h2>
+      </header>
+
+      <ol class="timeline">
+        {
+          timeline.map((t, i) => (
+            <li data-reveal style={`--i: ${Math.min(i, 3)}`}>
+              <span class="timeline__year">{t.year}</span>
+              <div class="timeline__body">
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose" data-reveal>
+        <h2>About the claim</h2>
+        <p>
+          We describe {SITE.name} as the only lychee farm in Italy, and it is worth being precise
+          about what that means. There are lychee trees in Italian gardens and collections, and
+          there have been trial plantings in Sicily and Calabria where the climate allows the tree
+          outdoors — Italy's tropical-fruit growers have been expanding steadily for two decades.
+        </p>
+        <p>
+          What we have not been able to find is anyone else in the country growing lychee{' '}
+          <em>commercially</em>, as a crop, at scale, and selling the fresh fruit. If that has
+          changed, we would genuinely like to know — it is a small enough world that we would rather
+          be in touch with them than be the only ones.
+        </p>
+        <p>
+          Either way, at {SITE.address.locality}, roughly a thousand kilometres north of where the
+          tree will grow outdoors in Europe, we are fairly confident of being on our own.
+        </p>
+
+        <h2>What we are not</h2>
+        <p>
+          Not an agriturismo, not a shop with year-round opening, not a producer of jams, syrups or
+          liqueurs. One crop, six weeks, sold fresh. Outside the season there is very little here to
+          come and see, and we would rather say so than have anyone make the drive for nothing.
+        </p>
+      </div>
+
+      <div class="cta" data-reveal>
+        <div class="actions">
+          <a class="btn" href="/visit">
+            Plan a visit
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="/contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: 26rem 1fr;
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .portrait {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    overflow: clip;
+    box-shadow: var(--shadow-2);
+  }
+
+  .portrait :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .opening__body {
+    display: grid;
+    gap: var(--sp-5);
+    color: var(--fg-muted);
+  }
+
+  .opening__pull {
+    font-family: var(--font-display);
+    font-size: var(--t-3);
+    line-height: 1.22;
+    letter-spacing: var(--tracking-tight);
+    color: var(--fg);
+    font-variation-settings: 'SOFT' 28;
+    text-wrap: balance;
+  }
+
+  .section-head {
+    max-width: 46rem;
+    margin-block-end: var(--sp-7);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--sp-6);
+    padding-block: var(--sp-6);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .timeline li:last-child {
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .timeline__year {
+    font-family: var(--font-display);
+    font-size: var(--t-2);
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .timeline__body {
+    max-width: 62ch;
+  }
+
+  .timeline h3 {
+    font-size: var(--t-1);
+    margin-block-end: var(--sp-3);
+  }
+
+  .timeline p {
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.75;
+  }
+
+  .cta {
+    margin-block-start: var(--sp-8);
+  }
+
+  @media (max-width: 62rem) {
+    .opening {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      max-inline-size: 22rem;
+    }
+    .timeline li {
+      grid-template-columns: 1fr;
+      gap: var(--sp-3);
+    }
+  }
+</style>

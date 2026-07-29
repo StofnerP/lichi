@@ -1,0 +1,180 @@
+/*
+ * Parallax and scroll reveals.
+ *
+ * Progressive enhancement, in this order:
+ *
+ *   1. No JS, no scroll-timeline support  → everything renders in its final,
+ *      fully-visible state. The page is complete without any of this.
+ *   2. `animation-timeline: view()` supported → native scroll-driven animation.
+ *      No scroll listener, no JS, no jank.
+ *   3. Supported nowhere but JS available → `scripts/motion.ts` sets
+ *      `.js-motion` on <html> and drives the same effects with rAF.
+ *
+ * `prefers-reduced-motion: reduce` disables all of it, in every branch.
+ */
+
+/* ── Parallax ───────────────────────────────────────────────────────────── */
+
+/*
+ * A layer inside `.px-scene`. `--px` is the drift magnitude as a percentage of
+ * the layer's own height:
+ *   positive → layer lags behind the scroll (reads as distant)
+ *   negative → layer outruns the scroll (reads as close to the viewer)
+ */
+/*
+ * Overscan must exceed the largest `--px` in use, or a layer drifts far enough
+ * to expose the edge of its own artwork. 12% here, so keep `--px` within ±10.
+ */
+.px-layer {
+  position: absolute;
+  inset-block: -12%;
+  inset-inline: 0;
+  block-size: 124%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.px-layer > img,
+.px-layer > svg,
+.px-layer > picture > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@keyframes px-drift {
+  from {
+    transform: translate3d(0, calc(var(--px, 0) * -1%), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--px, 0) * 1%), 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .px-layer {
+      animation: px-drift linear both;
+    }
+
+    /*
+     * The timeline lives in its own rule, keyed off the parent, and that split
+     * is load-bearing — do not merge it back into the block above.
+     *
+     * With both in one block, the CSS minifier folds `animation-timeline` into
+     * the `animation` shorthand and emits `animation: linear both px-drift
+     * view()`. `animation-timeline` is reset by that shorthand but cannot be
+     * set through it, so Chromium rejects the whole declaration and the
+     * parallax silently stops — no console error, no visual clue beyond flat
+     * layers. A distinct selector puts it out of the minifier's reach.
+     *
+     * The reveal rules below survive the same treatment only because the
+     * `var()` in their shorthand happens to block the merge. Do not rely on it.
+     */
+    .px-scene > .px-layer {
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* rAF fallback. `translate3d` is written directly to the element by the script,
+   so all this needs to do is stop fighting it. */
+.js-motion .px-layer {
+  transition: none;
+}
+
+/* ── Reveals ────────────────────────────────────────────────────────────── */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 3.5rem, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal-up var(--reveal-ease, var(--ease-out-soft)) both;
+      animation-timeline: view();
+      /* `--i` staggers a group: each item finishes a little later than the last. */
+      animation-range: entry calc(2% + var(--i, 0) * 5%) entry calc(52% + var(--i, 0) * 5%);
+    }
+
+    [data-reveal='fade'] {
+      animation-name: reveal-fade;
+    }
+
+    [data-reveal='rise'] {
+      animation-name: reveal-rise;
+    }
+  }
+}
+
+/* JS fallback: hide first, then let IntersectionObserver add `.is-revealed`. The
+   hidden state is scoped to `.js-motion`, so a browser with JS disabled never
+   ends up with permanently invisible content. */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.75rem, 0);
+  transition: opacity 0.75s var(--ease-out-soft), transform 0.75s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js-motion [data-reveal='fade'] {
+  transform: none;
+}
+
+.js-motion [data-reveal='rise'] {
+  transform: translate3d(0, 3.5rem, 0) scale(0.985);
+}
+
+.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .px-layer {
+    animation: none !important;
+    transform: none !important;
+    /* Without drift the layer no longer needs the overscan. */
+    inset-block: 0;
+    block-size: 100%;
+  }
+
+  [data-reveal],
+  .js-motion [data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

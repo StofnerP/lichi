@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350" role="presentation">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4d3d6"/>
+      <stop offset="30%" stop-color="#dde4dc"/>
+      <stop offset="58%" stop-color="#f0e7d3"/>
+      <stop offset="80%" stop-color="#f7ddbe"/>
+      <stop offset="100%" stop-color="#f4cda4"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.72" cy="0.78" r="0.46">
+      <stop offset="0%" stop-color="#d2a24c" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#d2a24c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d2a24c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#fffaf0" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#fff4e2" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="1350" fill="url(#sky)"/>
+  <g>
+    <ellipse cx="1227.81" cy="402.58" rx="451.09" ry="38.07" fill="url(#cloud)" opacity="0.36"/>
+    <ellipse cx="1291.25" cy="213.61" rx="421.59" ry="38.66" fill="url(#cloud)" opacity="0.27"/>
+    <ellipse cx="1152.1" cy="534.28" rx="379.59" ry="40.79" fill="url(#cloud)" opacity="0.32"/>
+    <ellipse cx="385.95" cy="254.98" rx="324.92" ry="31.46" fill="url(#cloud)" opacity="0.25"/>
+    <ellipse cx="1398.02" cy="233.54" rx="446.89" ry="37.6" fill="url(#cloud)" opacity="0.26"/>
+    <ellipse cx="2026.2" cy="518.26" rx="512.15" ry="28.8" fill="url(#cloud)" opacity="0.31"/>
+    <ellipse cx="604.03" cy="203.62" rx="501.55" ry="51.24" fill="url(#cloud)" opacity="0.23"/>
+    <ellipse cx="351.68" cy="492.29" rx="351.94" ry="36.82" fill="url(#cloud)" opacity="0.3"/>
+    <ellipse cx="2029.21" cy="240.15" rx="542.89" ry="45.89" fill="url(#cloud)" opacity="0.25"/>
+  </g>
+  <rect width="2400" height="1350" fill="url(#sun)"/>
+</svg>

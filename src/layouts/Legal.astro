@@ -1,0 +1,62 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** ISO date the text was last reviewed. */
+  updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+
+const formatted = new Date(updated).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<Base title={title} description={description}>
+  <div class="legal">
+    <div class="wrap">
+      <header class="legal__head">
+        <p class="eyebrow">Legal</p>
+        <h1>{title}</h1>
+        <p class="legal__updated">
+          Last updated <time datetime={updated}>{formatted}</time>
+        </p>
+      </header>
+
+      <div class="prose legal__body">
+        <slot />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal {
+    padding-block: var(--sp-8) var(--sp-section);
+  }
+
+  .legal__head {
+    padding-block-end: var(--sp-6);
+    margin-block-end: var(--sp-7);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .legal__head h1 {
+    font-size: var(--t-5);
+  }
+
+  .legal__updated {
+    margin-block-start: var(--sp-4);
+    font-size: var(--t--1);
+    color: var(--fg-faint);
+  }
+
+  .legal__body :global(h2:first-child) {
+    margin-block-start: 0;
+  }
+</style>

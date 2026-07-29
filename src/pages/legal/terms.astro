@@ -1,0 +1,108 @@
+---
+/*
+ * ⚠ Review before publishing.
+ *
+ * These are terms of use for an informational website that sells nothing
+ * online. If online ordering or payment is ever added, this is not sufficient —
+ * distance-selling rules under the Italian consumer code (d.lgs. 206/2005) and
+ * Directive 2011/83/EU bring in withdrawal rights, pre-contractual information
+ * duties and delivery terms that would need drafting properly.
+ *
+ * A starting point, not legal advice.
+ */
+import Legal from '../../layouts/Legal.astro';
+import Pending from '../../components/Pending.astro';
+import { SITE } from '../../data/site';
+---
+
+<Legal
+  title="Terms of Use"
+  description="The terms on which the OW Elements website is made available, including intellectual property, liability and applicable law."
+  updated="2026-07-29"
+>
+  <p>
+    These terms govern your use of this website. By browsing it you accept them. They are short,
+    because the site does very little: it describes a farm and how to reach it.
+  </p>
+
+  <h2>Who runs this site</h2>
+  <p>
+    This website is operated by <Pending value={SITE.legal.legalName} />, trading as {SITE.name}.
+    Full company details are on the <a href="/legal/impressum">legal notice</a> page.
+  </p>
+
+  <h2>Nothing is sold here</h2>
+  <p>
+    This is an informational site. You cannot order, reserve or pay for anything through it. Fruit
+    is sold at the farm gate during harvest, and to trade customers under separate arrangements
+    agreed in advance. Nothing on this website is a binding offer, and describing a cultivar or a
+    harvest window here does not commit us to having it available.
+  </p>
+
+  <h2>Accuracy</h2>
+  <p>
+    We take reasonable care to keep the site accurate and current. Even so, opening hours, harvest
+    dates and availability describe a crop, and a crop moves. They are given in good faith as
+    estimates, not guarantees. Please check before making a journey.
+  </p>
+  <p>
+    The horticultural information on this site describes what works in our glasshouses at our
+    latitude. It is offered as an account of our own practice, not as agronomic advice for anyone
+    else's planting.
+  </p>
+
+  <h2>Intellectual property</h2>
+  <p>
+    The text, photographs, illustrations, layout and code of this site belong to {SITE.name} or are
+    used with permission, and are protected by copyright. You may read, print and share pages for
+    your own non-commercial use, and you may quote from the site with attribution and a link.
+  </p>
+  <p>
+    You may not republish substantial parts of the text, reuse the photographs or illustrations, or
+    present any of it as your own, without written permission. Ask — we usually say yes.
+  </p>
+
+  <h2>Acceptable use</h2>
+  <p>
+    Please do not attempt to interfere with the site or the server it runs on, use the contact form
+    to send unsolicited commercial messages, or harvest contact details from these pages for
+    marketing. The email addresses published here are for contacting the farm.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    Links to external websites are provided for convenience. We do not control those sites and are
+    not responsible for their content, their accuracy or their privacy practices.
+  </p>
+
+  <h2>Liability</h2>
+  <p>
+    The site is provided as it is. We do not guarantee that it will always be available or free of
+    errors. To the extent Italian law permits, we exclude liability for loss arising from use of, or
+    reliance on, this website — in particular for a wasted journey based on dates published here.
+  </p>
+  <p>
+    Nothing in these terms limits liability for death or personal injury caused by negligence, for
+    fraud, or for anything else that cannot lawfully be excluded. If you are a consumer, these terms
+    do not affect your rights under the Italian consumer code.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>
+    How we handle personal data is set out in the <a href="/legal/privacy">privacy policy</a> and
+    the <a href="/legal/cookies">cookie policy</a>, which form part of these terms.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    We may revise these terms from time to time. The version on this page is the one that applies,
+    and the date at the top shows when it last changed.
+  </p>
+
+  <h2>Applicable law</h2>
+  <p>
+    These terms are governed by Italian law. Disputes fall to the courts of the district in which
+    the company has its registered office, except that a consumer may always bring proceedings in
+    the courts for the place where they are resident or domiciled, and may only be sued there.
+  </p>
+</Legal>

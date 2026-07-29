@@ -1,0 +1,124 @@
+---
+/*
+ * ⚠ Fill in src/data/site.ts before publishing, and have this reviewed.
+ *
+ * Art. 2250 of the Italian civil code requires a business website to publish
+ * its registered name, registered office, partita IVA, REA number and (for a
+ * S.r.l./S.p.A.) share capital. Failing to do so carries an administrative fine.
+ * None of those values were invented here — each renders as an amber marker
+ * until a real one is supplied.
+ *
+ * The wording below is a sound general-purpose starting point, not legal advice.
+ * A commercialista or lawyer should check it against the company's actual form
+ * and activity before it goes live.
+ */
+import Legal from '../../layouts/Legal.astro';
+import Pending from '../../components/Pending.astro';
+import { SITE, isPending } from '../../data/site';
+
+const { email, phone, pec } = SITE.contact;
+---
+
+<Legal
+  title="Legal Notice"
+  description="Company information for OW Elements, published in accordance with art. 2250 of the Italian civil code."
+  updated="2026-07-29"
+>
+  <p>
+    This page carries the company information that Italian law requires a business to publish on
+    its website, together with the details of who is responsible for this site and its content.
+  </p>
+
+  <h2>Company details</h2>
+  <dl>
+    <dt>Registered name</dt>
+    <dd><Pending value={SITE.legal.legalName} /></dd>
+
+    <dt>Trading name</dt>
+    <dd>{SITE.name}</dd>
+
+    <dt>Registered office</dt>
+    <dd>
+      <Pending value={SITE.address.street} />,{' '}
+      <Pending value={SITE.address.postalCode} />
+      {SITE.address.locality} ({SITE.address.province}), {SITE.address.country}
+    </dd>
+
+    <dt>VAT number (partita IVA)</dt>
+    <dd><Pending value={SITE.legal.vatId} /></dd>
+
+    <dt>Tax code (codice fiscale)</dt>
+    <dd><Pending value={SITE.legal.taxCode} /></dd>
+
+    <dt>Company register (REA)</dt>
+    <dd><Pending value={SITE.legal.reaNumber} /></dd>
+
+    <dt>Share capital</dt>
+    <dd>
+      <Pending value={SITE.legal.shareCapital} /> — delete this entry if the business is not a
+      S.r.l. or S.p.A.
+    </dd>
+
+    <dt>Legal representative</dt>
+    <dd><Pending value={SITE.legal.representative} /></dd>
+  </dl>
+
+  <h2>Contact</h2>
+  <dl>
+    <dt>Email</dt>
+    <dd>
+      {isPending(email) ? <Pending value={email} /> : <a href={`mailto:${email}`}>{email}</a>}
+    </dd>
+
+    <dt>Telephone</dt>
+    <dd>{isPending(phone) ? <Pending value={phone} /> : phone}</dd>
+
+    <dt>Certified email (PEC)</dt>
+    <dd>{isPending(pec) ? <Pending value={pec} /> : <a href={`mailto:${pec}`}>{pec}</a>}</dd>
+  </dl>
+
+  <h2>Responsibility for content</h2>
+  <p>
+    Responsibility for the content of this website rests with the legal representative named above,
+    at the registered office given above.
+  </p>
+
+  <h2>Hosting</h2>
+  <p>
+    This website is a set of static files served by a hosting provider. The provider's name and
+    registered address should be listed here once hosting is arranged, because they process server
+    logs on the site's behalf — see the <a href="/legal/privacy">privacy policy</a>.
+  </p>
+
+  <h2>Copyright</h2>
+  <p>
+    Unless stated otherwise, the text, photographs, illustrations and design of this website belong
+    to {SITE.name} and are protected by Italian and international copyright law. You are welcome to
+    quote from the site with attribution and to link to any page on it. Reproducing photographs or
+    substantial passages of text elsewhere, in print or online, requires written permission — please
+    ask, we are not difficult about it.
+  </p>
+
+  <h2>External links</h2>
+  <p>
+    Where this site links to other websites, those sites are outside our control. We check links
+    when we add them, but we are not responsible for their content and take no position on it. If a
+    link here has gone somewhere it should not, tell us and we will remove it.
+  </p>
+
+  <h2>Accuracy</h2>
+  <p>
+    We keep the information on this site — opening hours, harvest dates, what is available — as
+    accurate as we reasonably can. A harvest window is a forecast about a living thing and shifts by
+    a week or two each year, so please treat dates as indicative and check before travelling.
+  </p>
+
+  <h2>Online dispute resolution</h2>
+  <p>
+    The European Commission maintains an online dispute resolution platform for consumers at{' '}
+    <a href="https://ec.europa.eu/consumers/odr" rel="noopener">ec.europa.eu/consumers/odr</a>. We
+    do not sell anything through this website, so the platform is unlikely to be relevant here, but
+    we list it for completeness. We are not obliged to take part in dispute resolution proceedings
+    before a consumer arbitration body, and we prefer to sort problems out directly.
+  </p>
+</Legal>

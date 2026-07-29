@@ -1,0 +1,157 @@
+---
+import type { Variety } from '../data/varieties';
+
+interface Props {
+  variety: Variety;
+  index?: number;
+  /**
+   * Heading level for the cultivar name. Defaults to 3, which is right when the
+   * cards sit under a section <h2>. On /lychees they follow the page <h1>
+   * directly, so that page passes 2 to keep the outline from skipping a level.
+   */
+  headingLevel?: 2 | 3;
+}
+
+const { variety: v, index = 0, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article class="variety" data-reveal style={`--i: ${index}`}>
+  <header class="variety__head">
+    <div>
+      <Heading class="variety__name">{v.name}</Heading>
+      {v.alsoKnownAs && <p class="variety__aka">also sold as {v.alsoKnownAs}</p>}
+    </div>
+    <span class="variety__chip">{v.character}</span>
+  </header>
+
+  <dl class="variety__meta">
+    <div>
+      <dt>Picked</dt>
+      <dd>{v.window}</dd>
+    </div>
+    <div>
+      <dt>Seed</dt>
+      <dd>{v.seed}</dd>
+    </div>
+    <div>
+      <dt>Origin</dt>
+      <dd>{v.origin}</dd>
+    </div>
+  </dl>
+
+  <p class="variety__appearance">{v.appearance}</p>
+  <p class="variety__notes">{v.notes}</p>
+
+  <div class="variety__share">
+    <div class="variety__bar" aria-hidden="true">
+      <span style={`inline-size: ${Math.round(v.share * 100)}%`}></span>
+    </div>
+    <p>{Math.round(v.share * 100)}% of the orchard</p>
+  </div>
+</article>
+
+<style>
+  .variety {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    padding: var(--sp-6);
+    background: var(--bg-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+    block-size: 100%;
+  }
+
+  .variety__head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+
+  .variety__name {
+    font-size: var(--t-2);
+  }
+
+  .variety__aka {
+    margin-block-start: var(--sp-1);
+    font-size: var(--t--1);
+    color: var(--fg-faint);
+    font-style: italic;
+  }
+
+  .variety__chip {
+    flex: none;
+    padding: 0.32em 0.85em;
+    border-radius: 100px;
+    background: color-mix(in oklab, var(--c-crimson) 12%, transparent);
+    color: var(--c-crimson-2);
+    font-size: var(--t--1);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .variety__meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
+    margin: 0;
+    padding-block: var(--sp-4);
+    border-block: 1px solid var(--rule);
+  }
+
+  .variety__meta dt {
+    font-size: var(--t--1);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+
+  .variety__meta dd {
+    margin: var(--sp-1) 0 0;
+    font-size: var(--t--1);
+    line-height: 1.4;
+  }
+
+  .variety__appearance {
+    color: var(--fg-muted);
+    font-size: var(--t--1);
+    line-height: 1.7;
+  }
+
+  .variety__notes {
+    font-family: var(--font-display);
+    font-size: var(--t-1);
+    line-height: 1.5;
+    font-variation-settings: 'SOFT' 24;
+  }
+
+  .variety__share {
+    margin-block-start: auto;
+    padding-block-start: var(--sp-4);
+  }
+
+  .variety__bar {
+    block-size: 4px;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--fg) 8%, transparent);
+    overflow: clip;
+  }
+
+  .variety__bar span {
+    display: block;
+    block-size: 100%;
+    border-radius: 2px;
+    background: var(--c-crimson);
+  }
+
+  .variety__share p {
+    margin-block-start: var(--sp-2);
+    font-size: var(--t--1);
+    color: var(--fg-faint);
+  }
+</style>

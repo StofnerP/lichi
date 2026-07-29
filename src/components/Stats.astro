@@ -1,0 +1,64 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+  note?: string;
+}
+
+interface Props {
+  items: Stat[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="stats">
+  {
+    items.map((s, i) => (
+      <li data-reveal style={`--i: ${i}`}>
+        <span class="stats__value">{s.value}</span>
+        <span class="stats__label">{s.label}</span>
+        {s.note && <span class="stats__note">{s.note}</span>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--sp-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .stats li {
+    display: grid;
+    gap: var(--sp-2);
+    padding-block-start: var(--sp-4);
+    border-block-start: 2px solid var(--accent);
+  }
+
+  .stats__value {
+    font-family: var(--font-display);
+    font-size: var(--t-4);
+    font-weight: 400;
+    line-height: 1;
+    font-variation-settings: 'SOFT' 20;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .stats__label {
+    font-size: var(--t--1);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .stats__note {
+    font-size: var(--t--1);
+    color: var(--fg-muted);
+    line-height: 1.6;
+  }
+</style>

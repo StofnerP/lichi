@@ -1,0 +1,74 @@
+---
+/*
+ * ⚠ This page is only true while the site stays as it is.
+ *
+ * It states plainly that no cookies are set and no consent banner is needed.
+ * That is accurate today. Adding Google Analytics, a Google Maps embed, a
+ * YouTube or Vimeo player, a hosted font, a social widget or a chat box will
+ * make it false, and under the Garante's May 2021 cookie guidelines a banner
+ * with prior blocking would then be required. Update this page and
+ * /legal/privacy at the same time as any such change.
+ */
+import Legal from '../../layouts/Legal.astro';
+import { SITE } from '../../data/site';
+---
+
+<Legal
+  title="Cookie Policy"
+  description="This website sets no cookies, runs no analytics and loads nothing from third parties — which is why you were never asked to accept anything."
+  updated="2026-07-29"
+>
+  <p>
+    <strong>This website does not use cookies.</strong> Not strictly necessary ones, not analytics
+    ones, not profiling ones. Nothing is written to your browser's storage, and nothing about your
+    visit is shared with anyone else. That is why you have not been shown a consent banner: there is
+    nothing here to consent to.
+  </p>
+
+  <h2>What that means in practice</h2>
+  <ul>
+    <li><strong>No analytics.</strong> We do not run Google Analytics, Plausible, Matomo or anything comparable. We do not count you.</li>
+    <li><strong>No advertising or profiling.</strong> No ad networks, no retargeting pixels, no social tracking.</li>
+    <li><strong>No third-party requests.</strong> Every font, image, stylesheet and script on this site is served from this domain. Loading a page here does not tell any other company that you visited.</li>
+    <li><strong>No embeds.</strong> No Google Maps frame, no video player, no social feed, no chat widget. Those are the usual reason a site like this ends up needing a banner.</li>
+    <li><strong>No local or session storage.</strong> The one small script on the site handles scroll animation and stores nothing.</li>
+  </ul>
+
+  <h2>Server logs are not cookies</h2>
+  <p>
+    Our hosting provider records a line in its server log each time a page is requested, including
+    the IP address that asked for it. That is a normal part of how the web works and does not
+    involve storing anything on your device, so it falls outside the cookie rules — but it is still
+    personal data, and the <a href="/legal/privacy">privacy policy</a> explains how it is handled.
+  </p>
+
+  <h2>The contact form</h2>
+  <p>
+    The form sends what you type to us. It does not set a cookie to do so. If we later connect it to
+    a form-handling service, and that service sets a cookie, this page will say so before it goes
+    live.
+  </p>
+
+  <h2>The legal position</h2>
+  <p>
+    Under art. 122 of Italian legislative decree 196/2003, implementing the ePrivacy Directive, and
+    the Garante's guidelines of 10 June 2021, consent is required before storing or accessing
+    information on a user's device, other than for strictly technical purposes. {SITE.name} does
+    neither, so the requirement does not arise. You do not need to do anything, and there is nothing
+    for you to withdraw.
+  </p>
+
+  <h2>If this changes</h2>
+  <p>
+    Should we ever add something that does set cookies, a proper consent banner will appear first,
+    non-essential cookies will be blocked until you accept them, and this page will be rewritten to
+    list exactly what is set, by whom, for what, and for how long. We would rather keep the site as
+    it is.
+  </p>
+
+  <h2>Blocking cookies anyway</h2>
+  <p>
+    Every major browser lets you block or delete cookies from its privacy settings, and doing so
+    will not affect this website in any way — there is nothing here for it to break.
+  </p>
+</Legal>
