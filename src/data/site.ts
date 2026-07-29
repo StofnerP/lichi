@@ -51,9 +51,9 @@ export const SITE = {
   shortDescription:
     'Lychee grown under glass in Lombardy — the only commercial lychee orchard in Italy.',
   longDescription:
-    'OW Elements grows lychee under glass outside Milan. Six hundred trees in three ' +
-    'climate-controlled greenhouses produce a short, intense harvest of fruit picked ' +
-    'ripe and sold within days — not shipped green from twelve thousand kilometres away.',
+    'OW Elements grows lychee under glass outside Milan. Twenty thousand trees on an ' +
+    'eighty-hectare estate produce around 600 tonnes in a six-week harvest — fruit picked ' +
+    'ripe and sold within days, not shipped green from twelve thousand kilometres away.',
 
   /** Year the orchard was planted. Shown on the story page and in the footer. */
   founded: 2016,
@@ -113,11 +113,18 @@ export const SITE = {
     harvestWeeks: 6,
   },
 
-  /** Orchard facts, quoted across the site. Keep these consistent. */
+  /**
+   * Orchard facts, quoted across the site. Keep these consistent — several are
+   * also spelled out in words inside the page copy, so changing one here means
+   * grepping for the written-out form too ("twenty thousand", "eighty hectares").
+   */
   facts: {
-    trees: 600,
+    trees: 20000,
     greenhouses: 3,
-    hectares: 2.4,
+    /** Size of the whole holding, not the area under cover. */
+    hectares: 80,
+    /** Tonnes of fruit in an average season. */
+    tonnes: 600,
     /** Metres above sea level. */
     altitude: 122,
   },

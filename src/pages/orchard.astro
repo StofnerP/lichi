@@ -38,7 +38,7 @@ const steps = [
     n: '05',
     title: 'Water on demand',
     body:
-      'Drip lines on soil-moisture sensors, fed from tanks that collect runoff from the roofs. Two and a half hectares of glass turns out to be a very effective rainwater catchment, which matters in a region where summer irrigation is under real pressure.',
+      'Drip lines on soil-moisture sensors, fed from tanks that collect runoff from the roofs. Eighty hectares of roof turns out to be a very effective rainwater catchment, which matters in a region where summer irrigation is under real pressure.',
   },
   {
     n: '06',
@@ -84,7 +84,7 @@ const steps = [
 
   <PhotoBand
     src={greenhouseExterior}
-    alt="The three glasshouses seen from across the field, with the Lombardy plain behind"
+    alt="Clusters of ripe lychees hanging from a branch in the orchard, sunlit foliage behind"
     px={9}
   />
 
@@ -113,7 +113,7 @@ const steps = [
 
   <PhotoBand
     src={blossom}
-    alt="Lychee panicles in flower in late winter, with bees working the blossom"
+    alt="Ripe lychees among green leaves, several part-peeled to show the flesh inside"
     px={8}
     height="clamp(18rem, 40vh, 28rem)"
   />
@@ -147,7 +147,7 @@ const steps = [
       <div class="facts" data-reveal style="--i: 2">
         <Stats
           items={[
-            { value: `${SITE.facts.hectares} ha`, label: 'Under glass', note: 'Three spans, built in stages from 2016' },
+            { value: `${SITE.facts.hectares} ha`, label: 'The estate', note: 'Built out under glass in stages from 2016' },
             { value: '8–12 °C', label: 'Winter nights', note: 'Held for roughly ten weeks to set bud' },
             { value: '2 hives', label: 'Per house', note: 'In as the first panicles open' },
             { value: `${SITE.facts.altitude} m`, label: 'Altitude', note: 'Po valley, north of the outdoor limit' },
@@ -159,9 +159,11 @@ const steps = [
 
   <PhotoBand
     src={packing}
-    alt="Grading and packing lychees into crates in the cold room"
+    alt="Peeled lychees in a glazed bowl, one lifted on a spoon, with a lychee cocktail alongside"
     px={8}
-    height="clamp(16rem, 34vh, 24rem)"
+    {/* Taller than the other bands on purpose: this source is only 750 px wide,
+        and a short band would crop it to an unreadable sliver. */}
+    height="clamp(20rem, 46vh, 34rem)"
   />
 
   <section class="section section--tight">

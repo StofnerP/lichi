@@ -17,6 +17,7 @@
  * byte-identical output and never churns the diff.
  */
 
+import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -538,9 +539,12 @@ export const PHOTO_SLOTS = [
     usedOn: ['/ (parallax band, captioned)', '/orchard'],
   },
   {
+    // Landscape, not square. This only ever appears in full-bleed bands that are
+    // roughly 3:1 on a desktop, so a square source loses three quarters of its
+    // height to the crop and lands on an unreadable extreme close-up.
     file: 'fruit-cluster',
-    w: 1600,
-    h: 1600,
+    w: 2000,
+    h: 1333,
     tone: 'crimson',
     subject: 'Close-up of a ripe cluster still on the branch, shell texture sharp',
     usedOn: ['/ (parallax band)', '/lychees'],
@@ -670,47 +674,91 @@ async function main() {
   await writeFile(join(ROOT, 'public/favicon.svg'), `${favicon()}\n`, 'utf8');
   console.log('art      public/favicon.svg');
 
+  /*
+   * Never clobber a photograph that is already in place. This script exists to
+   * fill empty slots, and real photography is the thing it would destroy —
+   * `--force` is the only way to overwrite, and it is not something you want to
+   * discover you needed after the fact.
+   */
+  const force = process.argv.includes('--force');
+
   for (const slot of PHOTO_SLOTS) {
-    const svg = placeholderSvg(slot);
     const out = join(PHOTOS, `${slot.file}.jpg`);
+
+    if (!force && existsSync(out)) {
+      console.log(`keep     ${slot.file}.jpg  (already present — pass --force to replace)`);
+      continue;
+    }
+
+    const svg = placeholderSvg(slot);
     await sharp(Buffer.from(svg)).jpeg({ quality: 82, mozjpeg: true }).toFile(out);
     console.log(`photo    ${slot.file}.jpg  ${slot.w}×${slot.h}`);
   }
 
-  await writeFile(join(ROOT, 'PHOTOS.md'), photosDoc(), 'utf8');
+  await writeFile(join(ROOT, 'PHOTOS.md'), await photosDoc(), 'utf8');
   console.log('doc      PHOTOS.md');
 }
 
-/** PHOTOS.md is generated from PHOTO_SLOTS so the two can never drift apart. */
-function photosDoc() {
-  const rows = PHOTO_SLOTS.map(
-    (s) =>
-      `| \`${s.file}.jpg\` | ${s.w} × ${s.h} | ${ratio(s.w, s.h)} | ${s.subject} | ${s.usedOn.join('<br>')} |`,
-  ).join('\n');
+/**
+ * PHOTOS.md is generated from PHOTO_SLOTS, and the "Current" column is measured
+ * off the files on disk — so the table cannot drift from what is actually in the
+ * slots, however the images got there.
+ */
+async function photosDoc() {
+  const rows = [];
+  let anySoft = false;
+
+  for (const s of PHOTO_SLOTS) {
+    const path = join(PHOTOS, `${s.file}.jpg`);
+    let current = '— missing —';
+    if (existsSync(path)) {
+      const m = await sharp(path).metadata();
+      const soft = m.width < s.w || m.height < s.h;
+      if (soft) anySoft = true;
+      current = `${m.width} × ${m.height}${soft ? ' ⚠️' : ''}`;
+    }
+    rows.push(
+      `| \`${s.file}.jpg\` | ${s.w} × ${s.h} | ${ratio(s.w, s.h)} | ${current} | ${s.subject} | ${s.usedOn.join('<br>')} |`,
+    );
+  }
+
+  const softNote = anySoft
+    ? `
+> ⚠️ marks a slot whose current image is **smaller than the space it fills**, so it
+> will look soft on a large screen. Those are the ones worth replacing first.
+`
+    : '';
 
   return `# Photography
 
-The site ships with generated placeholders so it builds and looks finished today.
-Every one is waiting to be replaced by a real photograph of the farm.
+Every image on the site lives in \`src/assets/photos/\` at a fixed filename. Swapping
+one is a file copy — no code changes.
 
 ## How to swap one in
 
 1. Save your photo as **JPEG**, at the exact filename in the table below.
-2. Drop it into \`src/assets/photos/\`, replacing the placeholder.
+2. Drop it into \`src/assets/photos/\`, replacing what is there.
 3. Run \`npm run build\`.
 
-That is the whole process — no code changes. Astro converts each photo to WebP,
-generates the responsive sizes and sets the width and height attributes, so
-straight-out-of-camera files are fine. Bigger than the listed size is fine too;
-it will be scaled down. Smaller will look soft.
+Astro converts each photo to WebP, generates the responsive sizes and sets the
+width and height attributes, so straight-out-of-camera files are fine. Bigger
+than the listed size is good — it will be scaled down. Smaller will look soft.
 
-Placeholders are easy to spot: each one has its own filename printed across it.
+**If the new photo shows something different from the old one, update its \`alt\`
+text** on the matching \`<PhotoBand>\` in \`src/pages/\`. Alt text describes the
+image; leaving a stale description in place is a real accessibility fault, not a
+cosmetic one.
+
+To bring several photos in at once, put them in a folder and run
+\`node tools/import-photos.mjs <folder>\` — it crops each to the right shape and
+never enlarges a source past its native size. The filename mapping is at the top
+of that script.
 
 ## The slots
-
-| File | Size (px) | Ratio | What it should show | Appears on |
-| --- | --- | --- | --- | --- |
-${rows}
+${softNote}
+| File | Target (px) | Ratio | Current | What it should show | Appears on |
+| --- | --- | --- | --- | --- | --- |
+${rows.join('\n')}
 
 ## Notes
 
@@ -724,12 +772,9 @@ ${rows}
 - **\`og-image.jpg\` is the social card.** It is what appears when someone shares a
   link on WhatsApp, Slack or LinkedIn. Keep the subject central — the corners get
   cropped differently by each platform.
-- **Alt text lives in the pages**, not here. When you replace a photo with
-  something that shows a different thing, update the \`alt\` on the matching
-  \`<PhotoBand>\` so it still describes the image.
-- **Regenerating placeholders:** \`node tools/generate-art.mjs\`. This overwrites
-  every file in \`src/assets/photos/\`, so do not run it after you have put real
-  photos in.
+- **Regenerating placeholders:** \`node tools/generate-art.mjs\` fills any slot that
+  is **empty**. It will not touch a file that already exists — replacing real
+  photography with a placeholder needs an explicit \`--force\`.
 `;
 }
 

@@ -23,7 +23,7 @@ const preview = VARIETIES.slice(0, 3);
     <p class="eyebrow">Ambrosio · Lombardy</p>
     <h1>The only lychee orchard in Italy</h1>
     <p class="lead">
-      Six hundred trees under glass outside Milan. Six weeks of harvest a year. Fruit picked
+      Twenty thousand trees under glass outside Milan. Six weeks of harvest a year. Fruit picked
       ripe and eaten within days — not shipped green from twelve thousand kilometres away.
     </p>
     <div class="actions">
@@ -61,9 +61,9 @@ const preview = VARIETIES.slice(0, 3);
       <div class="intro__stats">
         <Stats
           items={[
-            { value: String(SITE.facts.trees), label: 'Trees', note: 'Four cultivars, planted from 2016' },
-            { value: String(SITE.facts.greenhouses), label: 'Glasshouses', note: `${SITE.facts.hectares} hectares under cover` },
-            { value: `${SITE.season.harvestWeeks} weeks`, label: 'Harvest', note: 'Late June into early August' },
+            { value: SITE.facts.trees.toLocaleString('en-GB'), label: 'Trees', note: 'Four cultivars, planted from 2016' },
+            { value: `${SITE.facts.hectares} ha`, label: 'Estate', note: 'The orchard sits under glass within it' },
+            { value: `${SITE.facts.tonnes} t`, label: 'Harvest', note: `${SITE.season.harvestWeeks} weeks, late June into early August` },
             { value: String(SITE.firstHarvest), label: 'First crop', note: 'Five years from planting to fruit' },
           ]}
         />
@@ -73,12 +73,12 @@ const preview = VARIETIES.slice(0, 3);
 
   <PhotoBand
     src={greenhouseExterior}
-    alt="The glasshouses at OW Elements, seen across the field from the road"
+    alt="Clusters of ripe lychees hanging from a branch in the orchard, sunlit foliage behind"
     px={9}
     scrim
   >
     <p class="band-quote">
-      Three spans of glass on two and a half hectares, with the Alps on the horizon behind them.
+      Eighty hectares of this, and six weeks to pick all of it.
     </p>
   </PhotoBand>
 
@@ -174,7 +174,7 @@ const preview = VARIETIES.slice(0, 3);
 
   <PhotoBand
     src={fruitCluster}
-    alt="A ripe cluster of lychees still on the branch, shell texture visible in close detail"
+    alt="A lychee cut open to show the white flesh and dark seed, beside whole unpeeled fruit and a leaf"
     px={9}
     height="clamp(18rem, 40vh, 28rem)"
   />
@@ -185,16 +185,18 @@ const preview = VARIETIES.slice(0, 3);
       <div class="split split--balanced">
         <div data-reveal>
           <p class="eyebrow">Where to find it</p>
-          <h2>Sold at the gate, and to kitchens that can use it fast</h2>
+          <h2>Sold to kitchens and counters that can use it fast</h2>
           <p>
             Lychee does not ripen after picking and does not keep. Within three days the shell
             browns; the fruit underneath is still good, but it no longer looks like the thing
             you want to put in front of a customer. That single fact decides how we sell.
           </p>
           <p>
-            So there is no supermarket listing and no export. The crop goes to the farm shop during
-            harvest, to a short list of restaurants and greengrocers in and around Milan, and to
-            two market stalls. When it is gone, it is gone until next June.
+            So everything moves on the shortest route we can find. The bulk of the crop goes to
+            the wholesale markets and to distributors who can get it onto a counter within
+            forty-eight hours; the rest goes to restaurants and greengrocers around Milan, and to
+            the farm shop during harvest. Nothing sits in a cold store waiting for a better price,
+            and nothing leaves by air. When the six weeks are over, it is over until next June.
           </p>
           <div class="actions">
             <a class="btn" href="/visit">
