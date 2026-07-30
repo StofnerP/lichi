@@ -2,54 +2,85 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PhotoBand from '../components/PhotoBand.astro';
+import Stats from '../components/Stats.astro';
 import { Image } from 'astro:assets';
 import { SITE } from '../data/site';
+import { TEAM } from '../data/team';
 
 import founder from '../assets/photos/founder-portrait.jpg';
 import harvestHands from '../assets/photos/harvest-hands.jpg';
+import teamGroup from '../assets/photos/team-group.jpg';
 
 const timeline = [
   {
-    year: '2014',
-    title: 'A bad idea, on paper',
+    year: 'Spring 2016',
+    title: 'A plantation looking for someone to run it',
     body:
-      'The first plan was avocados, which half of Sicily was planting at the time and which would have been the sensible choice. Lychee came up because it was the one subtropical fruit nobody in Italy was selling fresh and in good condition — and because a tree that needs a cold winter is, oddly, a better fit for Lombardy than one that does not.',
+      'The lychee plantation at Ambrosio had belonged to Kevin’s cousin for years, and farming had stopped being the thing he wanted to get up for. Rather than sell it on or let it go quiet, he spoke to Kevin. Kevin came to Max. Neither of us had spent years growing lychee — what we had was the appetite to find out whether we could.',
   },
   {
-    year: '2016',
-    title: 'First house, first sixty trees',
+    year: 'Summer 2016',
+    title: 'Thirty-five hectares and two bad tractors',
     body:
-      'One span of glass and sixty grafted trees from a nursery in Queensland, in four cultivars, planted to find out which of them would flower under a manufactured winter. Two of the four did, reliably. Those two are still the bulk of the orchard.',
+      'We signed. What we took on was 35 hectares, a span of ageing glass with a few old trees still in it, a small machine shed, and two tractors that spent more time being repaired than they did running.',
+  },
+  {
+    year: '15 Oct 2016',
+    title: 'The first tree',
+    body:
+      'There were older trees already, but we wanted a line of our own to date things from. The first tree of the new generation went in beside the drive on the fifteenth of October, and it is still there — the first thing anyone passes coming onto the farm. There is a photograph of the two of us in front of it in wellingtons several sizes too big, with rather more optimism than experience. Sixty grafted trees from a nursery in Queensland followed, in four cultivars, planted to find out which of them would flower under a manufactured winter.',
+  },
+  {
+    year: '2017',
+    title: 'Seventy-five tonnes, and all of it back in',
+    body:
+      'The first season was hard, and we made the beginner’s mistakes — underestimating the weather, the watering, the sheer amount of tending. The harvest off the old trees came to about 75 tonnes, well under what we had hoped for, and every crate of it felt like a win. The profit was slight. Nothing was paid out: it went straight back into irrigation, better machines and more planting.',
   },
   {
     year: '2019',
     title: 'Houses two and three',
     body:
-      'Built on what the first four seasons had taught us: taller, better vented, and designed around losing heat in November rather than gaining it in February. The planting went past twenty thousand trees.',
+      'Built on what the first seasons had taught us: taller, better vented, and designed around losing heat in November rather than gaining it in February. By then the trial planting had answered its question — two of the four cultivars flowered reliably, and those two are still the bulk of the orchard. The planting went past twenty thousand trees.',
   },
   {
     year: String(SITE.firstHarvest),
     title: 'The first crop worth selling',
     body:
-      'Lychee takes about five years from planting to a commercial yield, and the wait is not negotiable. The first real harvest went almost entirely to a handful of restaurants in Milan who had been told for years that it was coming.',
+      'Lychee takes about five years from planting to a commercial yield, and the wait is not negotiable. The first real harvest off our own trees went almost entirely to a handful of restaurants in Milan who had been told for years that it was coming.',
   },
   {
     year: 'Now',
     title: 'Six weeks a year',
     body:
-      'The orchard is mature, the season is predictable, and the crop still sells out. Around 600 tonnes now comes off the estate in six weeks, all of it picked by hand, because a fruit this fragile has never tolerated any other method.',
+      'The 35 hectares have become 80, the orchard is mature, the season is predictable, and the crop still sells out. Around 600 tonnes comes off the estate in six weeks, all of it picked by hand, because a fruit this fragile has never tolerated any other method.',
+  },
+];
+
+/** What the farm runs on now. Every figure comes from SITE.facts. */
+const kit = [
+  {
+    value: String(SITE.facts.staff),
+    label: 'Permanent staff',
+    note: 'Several times that during the six weeks of picking',
+  },
+  { value: String(SITE.facts.tractors), label: 'Tractors', note: 'Serviced in our own workshop' },
+  { value: String(SITE.facts.greenhouses), label: 'Glasshouses', note: 'Vented, heated and monitored separately' },
+  {
+    value: `${SITE.facts.hectares} ha`,
+    label: 'Estate',
+    note: `Up from the ${SITE.facts.hectaresAtStart} we started with`,
   },
 ];
 ---
 
 <Base
   title="Story"
-  description="How Italy's only commercial lychee orchard came to be planted in Lombardy — from a bad idea on paper in 2014 to a mature crop under glass."
+  description="How a small lychee plantation near Milan changed hands in 2016 and became Italy's only commercial lychee orchard — the history, and the people who run it."
 >
   <PageHeader
     eyebrow="Story"
     title="Why anyone would plant lychee in Lombardy"
-    lead="It started as the wrong answer to a straightforward question, and turned out to be the right one."
+    lead="It began with a plantation that needed someone to take it on, and two people with no experience of lychee who said yes anyway."
   />
 
   <section class="section">
@@ -96,7 +127,11 @@ const timeline = [
     <div class="wrap">
       <header class="section-head" data-reveal>
         <p class="eyebrow">How it went</p>
-        <h2>Twelve years, five of them waiting</h2>
+        <h2>From a small chance to a farm that runs itself in the winter</h2>
+        <p class="lead">
+          Nobody here inherited a business. We were handed an opportunity, and spent the next
+          decade finding out what to do with it.
+        </p>
       </header>
 
       <ol class="timeline">
@@ -112,6 +147,73 @@ const timeline = [
           ))
         }
       </ol>
+    </div>
+  </section>
+
+  <!-- ── What it takes now ──────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split" data-reveal>
+        <div>
+          <p class="eyebrow">The farm today</p>
+          <h2>Never the biggest. The best-run, we hope.</h2>
+        </div>
+        <div class="split__body">
+          <p>
+            Growth was never the point on its own — it was what let us stop improvising. Picking
+            robots work the rows alongside the crews, irrigation and feeding run automatically off
+            what the sensors report, the houses are monitored around the clock, and the machines
+            are maintained in our own workshop rather than waiting on somebody else’s.
+          </p>
+          <p>
+            The two tractors we started with are long gone. What has not changed is where the money
+            goes: back into the ground it came out of.
+          </p>
+        </div>
+      </div>
+
+      <div class="kit">
+        <Stats items={kit} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── The team ───────────────────────────────────────────────────────── -->
+  <section class="section on-dark">
+    <div class="wrap wrap--wide">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Who we are</p>
+        <h2>Five of us run it, and fifteen people keep it running</h2>
+        <p class="lead">
+          A farm this size is small enough that everyone knows what everyone else is doing, and
+          large enough that it only works if they do.
+        </p>
+      </header>
+
+      <figure class="group" data-reveal>
+        <Image
+          src={teamGroup}
+          alt="Seven of the team sitting together around a low table on a terrace on a summer evening"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>The people behind the orchard.</figcaption>
+      </figure>
+
+      <ul class="team">
+        {
+          TEAM.map((m, i) => (
+            <li data-reveal style={`--i: ${Math.min(i, 3)}`}>
+              <figure class="team__photo">
+                <Image src={m.photo} alt={m.alt} loading="lazy" decoding="async" />
+              </figure>
+              <h3>{m.name}</h3>
+              <p class="team__role">{m.role}</p>
+              <p class="team__bio">{m.bio}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -198,6 +300,10 @@ const timeline = [
     margin-block-end: var(--sp-7);
   }
 
+  .section-head .lead {
+    margin-block-start: var(--sp-5);
+  }
+
   .timeline {
     list-style: none;
     margin: 0;
@@ -244,6 +350,120 @@ const timeline = [
     margin-block-start: var(--sp-8);
   }
 
+  /* ── The farm today ─────────────────────────────────────────────────── */
+
+  .split {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .split h2 {
+    max-width: 14ch;
+  }
+
+  .split__body {
+    display: grid;
+    gap: var(--sp-5);
+    color: var(--fg-muted);
+    max-width: 58ch;
+  }
+
+  .kit {
+    margin-block-start: var(--sp-8);
+    padding-block-start: var(--sp-7);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  /* ── The team ───────────────────────────────────────────────────────── */
+
+  /* Held short of the wide wrap the team row uses — full width, the group shot
+     is nearly a screen tall on its own. */
+  .group {
+    margin: 0 0 var(--sp-8);
+    max-inline-size: 62rem;
+    border-radius: var(--radius-lg);
+    overflow: clip;
+    box-shadow: var(--shadow-2);
+  }
+
+  .group :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .group figcaption {
+    padding-block-start: var(--sp-3);
+    font-size: var(--t--1);
+    color: var(--fg-muted);
+  }
+
+  .team {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    /*
+     * Five cards, which never divide evenly. The wide wrap is what makes a
+     * single row of five fit at desktop width; below that `auto-fit` steps down
+     * to 3 / 2 / 1 and leaves the last row short rather than stretching two
+     * cards across the whole width.
+     */
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--sp-7) var(--sp-5);
+  }
+
+  .team__photo {
+    margin: 0 0 var(--sp-4);
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    overflow: clip;
+    background: var(--bg-raised);
+  }
+
+  .team__photo :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .team h3 {
+    font-size: var(--t-1);
+    margin-block-end: var(--sp-1);
+  }
+
+  .team__role {
+    font-size: var(--t--1);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin-block-end: var(--sp-3);
+  }
+
+  .team__bio {
+    font-size: var(--t--1);
+    line-height: 1.7;
+    color: var(--fg-muted);
+  }
+
+  /* On a phone a stacked card would give each person a portrait the width of the
+     screen. Turned on its side instead: a small portrait beside the text. */
+  @media (max-width: 40rem) {
+    .team li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      column-gap: var(--sp-4);
+      align-items: start;
+    }
+
+    .team__photo {
+      grid-row: 1 / span 3;
+      margin-block-end: 0;
+    }
+  }
+
   @media (max-width: 62rem) {
     .opening {
       grid-template-columns: 1fr;
@@ -254,6 +474,13 @@ const timeline = [
     .timeline li {
       grid-template-columns: 1fr;
       gap: var(--sp-3);
+    }
+    .split {
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+    .split h2 {
+      max-width: none;
     }
   }
 </style>

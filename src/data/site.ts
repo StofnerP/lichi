@@ -55,14 +55,19 @@ export const SITE = {
     'eighty-hectare estate produce around 600 tonnes in a six-week harvest — fruit picked ' +
     'ripe and sold within days, not shipped green from twelve thousand kilometres away.',
 
-  /** Year the orchard was planted. Shown on the story page and in the footer. */
+  /** Year the farm was taken over. Shown on the story page and in the footer. */
   founded: 2016,
   /** First commercial crop. */
   firstHarvest: 2021,
 
   address: {
-    street: pending('add street address'),
-    postalCode: pending('add CAP'),
+    /*
+     * PLACEHOLDER — invented on request, not the farm's real address. The CAP is
+     * a genuine Milan-province code; the street is not. Everything else in this
+     * block is real. Replace both before anyone is asked to find the place.
+     */
+    street: 'Via delle Serre 12',
+    postalCode: '20080',
     locality: 'Ambrosio',
     province: 'MI',
     region: 'Lombardy',
@@ -71,8 +76,8 @@ export const SITE = {
   },
 
   contact: {
-    email: pending('add email address'),
-    phone: pending('add phone number'),
+    email: 'info@owelemts.com',
+    phone: '+39 329 8588508',
     /** Certified email — required on Italian business correspondence. */
     pec: pending('add PEC address'),
   },
@@ -82,12 +87,20 @@ export const SITE = {
    * Do not invent these.
    */
   legal: {
-    /** Full registered company name, e.g. "OW Elements Società Agricola S.r.l." */
-    legalName: pending('add registered company name'),
-    vatId: pending('add partita IVA'),
+    /**
+     * As supplied by the farm. Note it is spelled "Elemets", not "Elements"
+     * like the brand — worth confirming it is not a typo, because this is the
+     * name that appears on the Impressum.
+     */
+    legalName: 'OW Elemets S.r.l',
+    vatId: '05601880653',
     taxCode: pending('add codice fiscale'),
-    /** Chamber of Commerce (Registro Imprese) entry, e.g. "MI-1234567". */
-    reaNumber: pending('add REA number'),
+    /**
+     * Chamber of Commerce (Registro Imprese) entry. The RM prefix is Rome,
+     * while the registered office above is in the province of Milan — also
+     * worth a check.
+     */
+    reaNumber: 'RM-549354',
     /** Only required for S.r.l. / S.p.A. Delete the line if not applicable. */
     shareCapital: pending('add share capital'),
     /** Person legally responsible for the site's content. */
@@ -123,10 +136,15 @@ export const SITE = {
     greenhouses: 3,
     /** Size of the whole holding, not the area under cover. */
     hectares: 80,
+    /** Hectares at the point the farm was taken over in 2016. */
+    hectaresAtStart: 35,
     /** Tonnes of fruit in an average season. */
     tonnes: 600,
     /** Metres above sea level. */
     altitude: 122,
+    /** Year-round employees. Harvest brings in seasonal crews on top. */
+    staff: 15,
+    tractors: 13,
   },
 
   social: [
