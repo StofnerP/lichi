@@ -16,7 +16,7 @@ import Legal from '../../layouts/Legal.astro';
 import Pending from '../../components/Pending.astro';
 import { SITE, isPending } from '../../data/site';
 
-const { email, phone, pec } = SITE.contact;
+const { email, phone } = SITE.contact;
 ---
 
 <Legal
@@ -47,17 +47,8 @@ const { email, phone, pec } = SITE.contact;
     <dt>VAT number (partita IVA)</dt>
     <dd><Pending value={SITE.legal.vatId} /></dd>
 
-    <dt>Tax code (codice fiscale)</dt>
-    <dd><Pending value={SITE.legal.taxCode} /></dd>
-
     <dt>Company register (REA)</dt>
     <dd><Pending value={SITE.legal.reaNumber} /></dd>
-
-    <dt>Share capital</dt>
-    <dd>
-      <Pending value={SITE.legal.shareCapital} /> — delete this entry if the business is not a
-      S.r.l. or S.p.A.
-    </dd>
 
     <dt>Legal representative</dt>
     <dd><Pending value={SITE.legal.representative} /></dd>
@@ -72,9 +63,6 @@ const { email, phone, pec } = SITE.contact;
 
     <dt>Telephone</dt>
     <dd>{isPending(phone) ? <Pending value={phone} /> : phone}</dd>
-
-    <dt>Certified email (PEC)</dt>
-    <dd>{isPending(pec) ? <Pending value={pec} /> : <a href={`mailto:${pec}`}>{pec}</a>}</dd>
   </dl>
 
   <h2>Responsibility for content</h2>

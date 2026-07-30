@@ -15,7 +15,7 @@ import Legal from '../../layouts/Legal.astro';
 import Pending from '../../components/Pending.astro';
 import { SITE, isPending } from '../../data/site';
 
-const { email, pec } = SITE.contact;
+const { email } = SITE.contact;
 ---
 
 <Legal
@@ -49,8 +49,6 @@ const { email, pec } = SITE.contact;
     <dd>
       {isPending(email) ? <Pending value={email} /> : <a href={`mailto:${email}`}>{email}</a>}
     </dd>
-    <dt>PEC</dt>
-    <dd>{isPending(pec) ? <Pending value={pec} /> : pec}</dd>
   </dl>
   <p>
     No data protection officer has been appointed. Given the scale and nature of the processing
