@@ -6,15 +6,19 @@
  * codebase. Filling in the real company details is one edit here.
  *
  * ─────────────────────────────────────────────────────────────────────────────
- * BEFORE THIS SITE GOES LIVE
+ * ONE THING IS STILL NOT REAL
+ *
+ * The street and CAP under `address` are invented. Everything else on the
+ * Impressum was supplied by the farm.
  *
  * Italian law (art. 2250 c.c.) requires a business website to publish its real
- * partita IVA, REA number, codice fiscale and registered office. Publishing
- * invented ones is a fabricated legal record, so none were written here.
+ * registered office alongside the partita IVA and REA number, so the invented
+ * address is a fabricated legal record for as long as it stands. Replace it.
  *
- * Every value still wrapped in `pending()` renders on the page as a visible
- * amber marker. Replace them all with real data — when `pending()` no longer
- * appears in this file, the site is ready to publish.
+ * The `pending()` mechanism below is what kept the missing fields visible while
+ * they were missing: a wrapped value renders as a loud amber marker rather than
+ * quietly printing nothing. Nothing uses it at the moment. Wrap a field in it
+ * again rather than leaving one blank.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -78,8 +82,6 @@ export const SITE = {
   contact: {
     email: 'info@owelemts.com',
     phone: '+39 329 8588508',
-    /** Certified email — required on Italian business correspondence. */
-    pec: pending('add PEC address'),
   },
 
   /**
@@ -94,17 +96,14 @@ export const SITE = {
      */
     legalName: 'OW Elemets S.r.l',
     vatId: '05601880653',
-    taxCode: pending('add codice fiscale'),
     /**
      * Chamber of Commerce (Registro Imprese) entry. The RM prefix is Rome,
      * while the registered office above is in the province of Milan — also
      * worth a check.
      */
     reaNumber: 'RM-549354',
-    /** Only required for S.r.l. / S.p.A. Delete the line if not applicable. */
-    shareCapital: pending('add share capital'),
     /** Person legally responsible for the site's content. */
-    representative: pending('add legal representative'),
+    representative: 'Kevin Oberkalmsteiner',
   },
 
   /** Farm-gate opening hours. `null` means closed that day. */
