@@ -12,7 +12,9 @@ import greenhouseExterior from '../assets/photos/greenhouse-exterior.jpg';
 import fruitCluster from '../assets/photos/fruit-cluster.jpg';
 import botanical from '../assets/art/lychee-botanical.svg?url';
 
-const preview = VARIETIES.slice(0, 3);
+// Both of them. The slice this replaced existed to keep a four-card row down to
+// three on the home page; with two cultivars there is nothing to trim.
+const preview = VARIETIES;
 ---
 
 <Base
@@ -61,7 +63,7 @@ const preview = VARIETIES.slice(0, 3);
       <div class="intro__stats">
         <Stats
           items={[
-            { value: SITE.facts.trees.toLocaleString('en-GB'), label: 'Trees', note: 'Four cultivars, planted from 2016' },
+            { value: SITE.facts.trees.toLocaleString('en-GB'), label: 'Trees', note: 'Two cultivars, planted from 2016' },
             { value: `${SITE.facts.hectares} ha`, label: 'Estate', note: 'The orchard sits under glass within it' },
             { value: `${SITE.facts.tonnes} t`, label: 'Harvest', note: `${SITE.season.harvestWeeks} weeks, late June into early August` },
             { value: String(SITE.firstHarvest), label: 'First crop', note: 'Five years from planting to fruit' },
@@ -158,10 +160,10 @@ const preview = VARIETIES.slice(0, 3);
       <header class="section-head section-head--row" data-reveal>
         <div>
           <p class="eyebrow">What we grow</p>
-          <h2>Four cultivars, picked in sequence</h2>
+          <h2>Two cultivars, picked in sequence</h2>
         </div>
         <a class="btn btn--ghost" href="/lychees">
-          All four in detail
+          Both in detail
           <span class="btn__arrow" aria-hidden="true">→</span>
         </a>
       </header>

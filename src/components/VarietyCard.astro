@@ -47,7 +47,9 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     <div class="variety__bar" aria-hidden="true">
       <span style={`inline-size: ${Math.round(v.share * 100)}%`}></span>
     </div>
-    <p>{Math.round(v.share * 100)}% of the orchard</p>
+    <p>
+      {Math.round(v.share * 100)}% of the orchard — around {v.tonnes} tonnes a season
+    </p>
   </div>
 </article>
 
