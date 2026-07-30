@@ -71,13 +71,29 @@ Node 20 or newer.
 node tools/generate-art.mjs
 ```
 
-Redraws the hero's parallax layers, the botanical illustration, the favicon —
-and **overwrites every file in `src/assets/photos/`**. Do not run it once you
-have put real photographs in. It also rewrites `PHOTOS.md`, which is generated
-from the same slot list, so the two cannot drift apart.
+Redraws the hero's parallax layers, the botanical illustration and the favicon.
+It fills any **empty** photo slot with a placeholder but will not touch a slot
+that already has a photograph in it — replacing real photography needs an
+explicit `--force`. It also rewrites `PHOTOS.md`, which is generated from the
+same slot list, so the two cannot drift apart.
 
 The script is deterministic: its PRNG is seeded, so re-running produces
 byte-identical output and never churns the diff.
+
+### Bringing in photographs
+
+```sh
+node tools/import-photos.mjs <folder>
+```
+
+Crops each source to its slot's aspect ratio, compresses it, and never enlarges
+past the source's native size — a slot whose source is too small is reported as
+`SOFT` rather than quietly upscaled. The filename mapping is at the top of the
+script.
+
+**This is the only place image compression happens.** The site builds with
+Astro's passthrough image service, so whatever this script writes is exactly
+what gets served — see the note in `astro.config.mjs`.
 
 ---
 
@@ -135,16 +151,36 @@ with a note saying so.
 
 ## Deploying
 
-The site is plain static files. `npm run build`, then serve `dist/` from
-anywhere.
+The site is served by a **Cloudflare Worker** in assets-only mode. `wrangler.jsonc`
+holds the whole configuration — `dist/` as the asset directory, and the built
+`404.html` for unknown paths. There is no `main` script: Cloudflare serves the
+files directly.
 
-**GitHub Pages** — a workflow is included at `.github/workflows/deploy.yml`. It is
-disabled until you turn it on: go to *Settings → Pages* and set the source to
-*GitHub Actions*. If the site will live at `https://<user>.github.io/<repo>/`
-rather than at its own domain, also set `base: '/<repo>'` in `astro.config.mjs`.
+```sh
+npm run build && npx wrangler deploy
+```
 
-**Netlify or Vercel** — build command `npm run build`, publish directory `dist`.
-Netlify additionally makes the contact form work with no further setup.
+Cloudflare's Git-connected builds read the same file, so a push to `main`
+redeploys with identical settings. Build command `npm run build`, deploy command
+`npx wrangler deploy`. `.node-version` pins the builder to Node 22.
+
+**The custom domain is bound in the dashboard, not here.** Worker → *Settings →
+Domains & Routes → Add Custom Domain*. Cloudflare creates the DNS record and
+issues the certificate itself. Until that is done the site is only reachable at
+its `*.workers.dev` address, no matter how healthy the deploy is.
+
+### Why there is no image optimization in the build
+
+Astro's default image service needs `sharp`, a native module. It runs fine
+locally but not in Cloudflare's build container — a deploy produced correct
+HTML, CSS and SVG while every `_astro/*.webp` was simply missing, which showed up
+as broken photo bands in production. The build therefore uses
+`passthroughImageService()`: images are emitted exactly as committed, and
+`tools/import-photos.mjs` does the cropping and compression up front instead.
+
+The trade-off is no WebP and no `srcset`. If you want those back, that is one
+line in `astro.config.mjs` — but verify the images actually survive a Cloudflare
+build before relying on it.
 
 ---
 

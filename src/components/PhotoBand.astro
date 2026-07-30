@@ -25,7 +25,13 @@ const hasContent = Astro.slots.has('default');
 
 <figure class="band px-scene" style={`--band-h: ${height}`}>
   <div class="px-layer" style={`--px: ${px}`}>
-    <Image src={src} alt={alt} widths={[900, 1400, 2000]} sizes="100vw" loading="lazy" />
+    {/*
+      No `widths`/`sizes`: the build uses passthroughImageService (see
+      astro.config.mjs), which emits the file untouched and cannot generate a
+      srcset. Each slot is already cropped to its final size by
+      tools/import-photos.mjs, so one resolution is all there is to serve.
+    */}
+    <Image src={src} alt={alt} loading="lazy" decoding="async" />
   </div>
 
   {(scrim || hasContent) && <div class="band__scrim"></div>}

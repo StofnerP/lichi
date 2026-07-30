@@ -43,7 +43,7 @@ export const SITE = {
    * tags. Change this to the real domain before launch — everything that
    * references an absolute URL derives from it.
    */
-  url: 'https://www.owelements.it',
+  url: 'https://lichi.patrickstofner.com',
 
   name: 'OW Elements',
   /** Used where the brand needs the article, e.g. mid-sentence prose. */

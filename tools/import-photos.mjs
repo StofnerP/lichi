@@ -73,10 +73,18 @@ for (const { slot, w, h, match } of MAPPING) {
   const outW = Math.round(w * scale);
   const outH = Math.round(h * scale);
 
+  /*
+   * These files are served as-is — the site builds with Astro's passthrough
+   * image service, so nothing downstream will convert or resize them again
+   * (see astro.config.mjs for why). This is the only place compression
+   * happens, which is why it is tuned harder than a source archive would be:
+   * quality 78 with default chroma subsampling roughly halves the bytes, and
+   * on a full-bleed photographic band the difference is not visible.
+   */
   await sharp(src)
     .rotate() // honour EXIF orientation before cropping
     .resize(outW, outH, { fit: 'cover', position: sharp.strategy.attention })
-    .jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' })
+    .jpeg({ quality: 78, mozjpeg: true, progressive: true })
     .toFile(out);
 
   const { size } = await stat(out);

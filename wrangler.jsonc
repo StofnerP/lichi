@@ -1,0 +1,24 @@
+{
+  // Deployment config for the Cloudflare Worker that serves this site.
+  //
+  // This lives in the repo on purpose. The Worker was originally set up entirely
+  // in the Cloudflare dashboard, which meant nobody could see how it was
+  // configured, nothing was reviewable, and it could not be reproduced. With
+  // this file present, `npx wrangler deploy` — and Cloudflare's own Git-connected
+  // builds — take their settings from here instead.
+  //
+  // There is no `main` entry: this is a static site, so the Worker is
+  // assets-only and Cloudflare serves the files directly without running any
+  // script.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lichi",
+  "compatibility_date": "2026-07-01",
+
+  "assets": {
+    // Astro's build output.
+    "directory": "./dist",
+    // Serve the built dist/404.html for unknown paths rather than a bare
+    // Worker error page.
+    "not_found_handling": "404-page"
+  }
+}
