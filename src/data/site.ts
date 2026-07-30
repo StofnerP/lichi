@@ -61,8 +61,13 @@ export const SITE = {
   firstHarvest: 2021,
 
   address: {
-    street: pending('add street address'),
-    postalCode: pending('add CAP'),
+    /*
+     * PLACEHOLDER — invented on request, not the farm's real address. The CAP is
+     * a genuine Milan-province code; the street is not. Everything else in this
+     * block is real. Replace both before anyone is asked to find the place.
+     */
+    street: 'Via delle Serre 12',
+    postalCode: '20080',
     locality: 'Ambrosio',
     province: 'MI',
     region: 'Lombardy',
@@ -71,8 +76,8 @@ export const SITE = {
   },
 
   contact: {
-    email: pending('add email address'),
-    phone: pending('add phone number'),
+    email: 'info@owelemts.com',
+    phone: '+39 329 8588508',
     /** Certified email — required on Italian business correspondence. */
     pec: pending('add PEC address'),
   },
@@ -82,12 +87,20 @@ export const SITE = {
    * Do not invent these.
    */
   legal: {
-    /** Full registered company name, e.g. "OW Elements Società Agricola S.r.l." */
-    legalName: pending('add registered company name'),
-    vatId: pending('add partita IVA'),
+    /**
+     * As supplied by the farm. Note it is spelled "Elemets", not "Elements"
+     * like the brand — worth confirming it is not a typo, because this is the
+     * name that appears on the Impressum.
+     */
+    legalName: 'OW Elemets S.r.l',
+    vatId: '05601880653',
     taxCode: pending('add codice fiscale'),
-    /** Chamber of Commerce (Registro Imprese) entry, e.g. "MI-1234567". */
-    reaNumber: pending('add REA number'),
+    /**
+     * Chamber of Commerce (Registro Imprese) entry. The RM prefix is Rome,
+     * while the registered office above is in the province of Milan — also
+     * worth a check.
+     */
+    reaNumber: 'RM-549354',
     /** Only required for S.r.l. / S.p.A. Delete the line if not applicable. */
     shareCapital: pending('add share capital'),
     /** Person legally responsible for the site's content. */

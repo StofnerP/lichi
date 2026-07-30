@@ -55,10 +55,10 @@ of that script.
 - **The parallax bands crop vertically.** They drift as the page scrolls, so keep
   the subject away from the top and bottom edges; roughly the middle 80% of the
   frame is always visible.
-- **The five `team-*.jpg` portraits are still placeholders.** Each one prints its
-  own filename and the brief on it, so an unfilled slot is obvious on the page as
-  well as in the table above. They are the same 4:5 crop, and the row of cards
-  looks best if the portraits are framed alike.
+- **The five `team-*.jpg` portraits share one 4:5 crop**, and the row of cards
+  only looks even if a replacement is framed like the rest — head and shoulders,
+  the same distance back. Their `alt` text describes the picture and lives in
+  `src/data/team.ts`; a new photograph of the same person still needs it checked.
 - **`og-image.jpg` is the social card.** It is what appears when someone shares a
   link on WhatsApp, Slack or LinkedIn. Keep the subject central — the corners get
   cropped differently by each platform.

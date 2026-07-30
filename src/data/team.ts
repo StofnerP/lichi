@@ -1,9 +1,10 @@
 /**
  * The people on the farm, in the order they appear on /story.
  *
- * Each portrait is one of the photo slots in src/assets/photos — the five here
- * are still generated placeholders. Drop a real photograph in at the same
- * filename and it appears with no code change; see PHOTOS.md.
+ * Each portrait is one of the photo slots in src/assets/photos. Replacing one is
+ * a file copy at the same filename — but the `alt` below describes the picture,
+ * so a new photograph of the same person still needs its description checked.
+ * See PHOTOS.md.
  */
 import type { ImageMetadata } from 'astro';
 
@@ -32,7 +33,9 @@ export const TEAM: ReadonlyArray<Member> = [
       'work with. The step from a plantation with two tractors to what is here now was largely ' +
       'his argument to make.',
     photo: kevin,
-    alt: 'Portrait of Kevin, CEO — placeholder awaiting a photograph',
+    alt:
+      'Kevin in a navy suit and dark red tie, wearing sunglasses, in one of the glasshouse rows ' +
+      'with fruit on the trees behind him',
   },
   {
     name: 'Max',
@@ -42,7 +45,9 @@ export const TEAM: ReadonlyArray<Member> = [
       'estate on time. His desk is mostly the orchard, on the grounds that a decision made in ' +
       'the row takes effect the same afternoon.',
     photo: max,
-    alt: 'Portrait of Max, COO — placeholder awaiting a photograph',
+    alt:
+      'Max in a navy suit and dark red tie, smiling, in one of the glasshouse rows with fruit on ' +
+      'the trees behind him',
   },
   {
     name: 'Patrick',
@@ -53,7 +58,9 @@ export const TEAM: ReadonlyArray<Member> = [
       'paid for every expansion since 2017, and structuring that so it stayed safe is his ' +
       'side of it. The whole of the farm’s IT sits with him as well.',
     photo: patrick,
-    alt: 'Portrait of Patrick, CFO and CIO — placeholder awaiting a photograph',
+    alt:
+      'Patrick in a navy suit and dark red tie, in one of the glasshouse rows with fruit on the ' +
+      'trees behind him',
   },
   {
     name: 'Daniel',
@@ -63,7 +70,9 @@ export const TEAM: ReadonlyArray<Member> = [
       'and fertigation lines, and the workshop they all come back to. He is usually at the ' +
       'breakdown before anyone has got round to reporting it.',
     photo: daniel,
-    alt: 'Portrait of Daniel, chief mechanic — placeholder awaiting a photograph',
+    alt:
+      'Daniel in a navy suit and dark red tie, wearing sunglasses, in one of the glasshouse rows ' +
+      'with fruit on the trees behind him',
   },
   {
     name: 'Julian',
@@ -73,6 +82,8 @@ export const TEAM: ReadonlyArray<Member> = [
       'rows are cut in, and decides what is ready — which, with a fruit that will not ripen ' +
       'after picking, is the whole job.',
     photo: julian,
-    alt: 'Portrait of Julian, head of the picking crews — placeholder awaiting a photograph',
+    alt:
+      'Julian in a navy suit and dark red tie, smiling, in one of the glasshouse rows with fruit ' +
+      'on the trees behind him',
   },
 ];
