@@ -55,7 +55,7 @@ export const SITE = {
     'eighty-hectare estate produce around 600 tonnes in a six-week harvest — fruit picked ' +
     'ripe and sold within days, not shipped green from twelve thousand kilometres away.',
 
-  /** Year the orchard was planted. Shown on the story page and in the footer. */
+  /** Year the farm was taken over. Shown on the story page and in the footer. */
   founded: 2016,
   /** First commercial crop. */
   firstHarvest: 2021,
@@ -123,10 +123,15 @@ export const SITE = {
     greenhouses: 3,
     /** Size of the whole holding, not the area under cover. */
     hectares: 80,
+    /** Hectares at the point the farm was taken over in 2016. */
+    hectaresAtStart: 35,
     /** Tonnes of fruit in an average season. */
     tonnes: 600,
     /** Metres above sea level. */
     altitude: 122,
+    /** Year-round employees. Harvest brings in seasonal crews on top. */
+    staff: 15,
+    tractors: 13,
   },
 
   social: [

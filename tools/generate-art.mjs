@@ -523,12 +523,17 @@ function favicon() {
  */
 export const PHOTO_SLOTS = [
   {
+    /*
+     * 16:9, not 3:2. This is the home page hero — a band that stays wide and
+     * shallow at every viewport, so the extra height of a 3:2 frame is height
+     * the layout would only crop away again.
+     */
     file: 'hero-orchard',
     w: 2400,
-    h: 1600,
+    h: 1350,
     tone: 'canopy',
     subject: 'Looking down a row of lychee trees inside a greenhouse, light coming through the glass',
-    usedOn: ['Held in reserve — the home page hero is illustrated, not photographic'],
+    usedOn: ['/ (hero)'],
   },
   {
     file: 'greenhouse-exterior',
@@ -589,6 +594,33 @@ export const PHOTO_SLOTS = [
     subject: 'Portrait of the grower among the trees, vertical',
     usedOn: ['/story'],
   },
+  {
+    file: 'team-group',
+    w: 2000,
+    h: 1333,
+    tone: 'gold',
+    subject: 'The whole team together, off the farm — the group shot at the top of the team section',
+    usedOn: ['/story'],
+  },
+  /*
+   * One portrait per person on the team, all at the same 4:5 crop so the row of
+   * cards stays even. `subject` names who belongs in the slot — the file name
+   * alone would not survive someone changing roles.
+   */
+  ...[
+    ['kevin', 'Kevin, CEO'],
+    ['max', 'Max, COO'],
+    ['patrick', 'Patrick, CFO/CIO'],
+    ['daniel', 'Daniel, chief mechanic'],
+    ['julian', 'Julian, head of the picking crews'],
+  ].map(([name, who]) => ({
+    file: `team-${name}`,
+    w: 1000,
+    h: 1250,
+    tone: 'canopy',
+    subject: `Portrait of ${who} — vertical, head and shoulders, ideally on the farm`,
+    usedOn: ['/story (team)'],
+  })),
   {
     file: 'og-image',
     w: 1200,
@@ -769,6 +801,10 @@ ${rows.join('\n')}
 - **The parallax bands crop vertically.** They drift as the page scrolls, so keep
   the subject away from the top and bottom edges; roughly the middle 80% of the
   frame is always visible.
+- **The five \`team-*.jpg\` portraits are still placeholders.** Each one prints its
+  own filename and the brief on it, so an unfilled slot is obvious on the page as
+  well as in the table above. They are the same 4:5 crop, and the row of cards
+  looks best if the portraits are framed alike.
 - **\`og-image.jpg\` is the social card.** It is what appears when someone shares a
   link on WhatsApp, Slack or LinkedIn. Keep the subject central — the corners get
   cropped differently by each platform.

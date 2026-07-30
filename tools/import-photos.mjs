@@ -29,7 +29,12 @@ const PHOTOS = join(ROOT, 'src/assets/photos');
  * hashed prefixes that upload directories tend to add.
  */
 const MAPPING = [
-  { slot: 'hero-orchard', w: 2400, h: 1600, match: 'IMG_8745' },
+  // Second batch. The greenhouse row is already 16:9 and fills the hero slot
+  // edge to edge; the group shot is 4:3 and loses a little top and bottom.
+  { slot: 'hero-orchard', w: 2400, h: 1350, match: '278460BDEA8D' },
+  { slot: 'team-group', w: 2000, h: 1333, match: 'IMG_3587' },
+
+  // First batch.
   { slot: 'greenhouse-exterior', w: 2000, h: 1333, match: 'IMG_8745' },
   { slot: 'farm-gate', w: 2000, h: 1125, match: 'IMG_8745' },
   { slot: 'founder-portrait', w: 1200, h: 1500, match: 'IMG_8745' },
